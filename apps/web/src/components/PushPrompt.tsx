@@ -5,6 +5,7 @@ import { useCreatePushSubscription } from "@kan/api-client/hooks";
 
 import Button from "~/components/Button";
 import { usePushNotifications } from "~/hooks/usePushNotifications";
+import { useModal } from "~/providers/modal";
 import { usePopup } from "~/providers/popup";
 import { getPushSubscription, isPushSupported } from "~/utils/push";
 
@@ -13,6 +14,7 @@ const DISMISSED_KEY = "push-prompt-dismissed";
 /** Offers push after login; browsers only ask for permission on a click. */
 export function PushPrompt() {
   const { showPopup } = usePopup();
+  const { isOpen: isModalOpen } = useModal();
   const { settings, enable } = usePushNotifications();
   const { mutate: saveSubscription } = useCreatePushSubscription();
   const [isDismissed, setIsDismissed] = useState(true);
@@ -39,7 +41,9 @@ export function PushPrompt() {
     });
   }, [isPushEnabled, saveSubscription]);
 
+  // A modal blocks clicks outside it, e.g. the new-workspace one on first login.
   if (
+    isModalOpen ||
     isDismissed ||
     !settings?.vapidPublicKey ||
     !isPushSupported() ||
