@@ -125,6 +125,17 @@ describe("sendDueReminders", () => {
     ]);
   });
 
+  it("claims in batches until nothing is due", async () => {
+    await enable(userId, false, true);
+    for (let i = 0; i < 51; i++) await addCard(`card ${i}`, now);
+
+    expect(await cardRepo.claimDueReminders(db, now, 2)).toHaveLength(2);
+    await sendDueReminders(db, now);
+
+    expect(sendEmail).toHaveBeenCalledTimes(49);
+    expect(await cardRepo.claimDueReminders(db, now, 100)).toEqual([]);
+  }, 30_000);
+
   it.each(["boards", "lists"] as const)("skips deleted %s", async (table) => {
     await enable(userId, false, true);
     await addCard("a", now);
@@ -214,5 +225,17 @@ describe("sendDueReminders", () => {
 
     expect(post).not.toHaveBeenCalled();
     expect(sendEmail).not.toHaveBeenCalled();
+  });
+
+  it("keeps the 10 most recently registered subscriptions", async () => {
+    for (let i = 0; i < 10; i++) await subscribe(userId, `${i}`);
+    await subscribe(userId, "0"); // used again, so "1" is now the oldest
+    await subscribe(userId, "10");
+
+    const left = await pushSubscriptionRepo.getByUserId(db, userId);
+    expect(left).toHaveLength(10);
+    expect(left.map((s) => s.endpoint)).not.toContain(
+      "https://push.example.com/1",
+    );
   });
 });

@@ -11,6 +11,7 @@ import {
 import {
   getPushSubscription,
   isPushSupported,
+  PUSH_OFF_KEY,
   subscribeToPush,
 } from "~/utils/push";
 
@@ -55,6 +56,7 @@ export function usePushNotifications() {
       await refetchDevice(); // permission may be denied now
       return;
     }
+    localStorage.removeItem(PUSH_OFF_KEY);
     await createSubscription.mutateAsync({
       data: subscription.toJSON() as SubscriptionInput,
     });
@@ -64,6 +66,7 @@ export function usePushNotifications() {
 
   // Only this device: other devices keep receiving.
   const disable = async () => {
+    localStorage.setItem(PUSH_OFF_KEY, "1");
     const subscription = await getPushSubscription();
     if (subscription) {
       await deleteSubscription.mutateAsync({

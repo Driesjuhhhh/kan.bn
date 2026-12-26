@@ -1,13 +1,23 @@
 import { t } from "@lingui/core/macro";
+import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 
-import { useCreatePushSubscription } from "@kan/api-client/hooks";
+import {
+  useCreatePushSubscription,
+  useDeletePushSubscription,
+} from "@kan/api-client/hooks";
 
 import Button from "~/components/Button";
 import { usePushNotifications } from "~/hooks/usePushNotifications";
 import { useModal } from "~/providers/modal";
 import { usePopup } from "~/providers/popup";
-import { getPushSubscription, isPushSupported } from "~/utils/push";
+import {
+  getPushSubscription,
+  isPushSupported,
+  PUSH_OFF_KEY,
+  pushSyncAction,
+  subscribeToPush,
+} from "~/utils/push";
 
 const DISMISSED_KEY = "push-prompt-dismissed";
 
@@ -16,30 +26,51 @@ export function PushPrompt() {
   const { showPopup } = usePopup();
   const { isOpen: isModalOpen } = useModal();
   const { settings, enable } = usePushNotifications();
-  const { mutate: saveSubscription } = useCreatePushSubscription();
+  const queryClient = useQueryClient();
+  const { mutateAsync: saveSubscription } = useCreatePushSubscription();
+  const { mutateAsync: deleteSubscription } = useDeletePushSubscription();
   const [isDismissed, setIsDismissed] = useState(true);
 
   useEffect(() => {
     setIsDismissed(!!localStorage.getItem(DISMISSED_KEY));
   }, []);
 
-  // Re-registers this browser, in case the endpoint changed or was dropped.
-  const isPushEnabled = settings?.push;
+  // Keeps this browser in line with the account: restores the subscription
+  // after a logout, re-registers a changed endpoint, or drops it.
+  const push = settings?.push;
+  const vapidPublicKey = settings?.vapidPublicKey;
   useEffect(() => {
-    if (!isPushEnabled || !isPushSupported()) return;
-    if (Notification.permission !== "granted") return;
-    void getPushSubscription().then((subscription) => {
-      const data = subscription?.toJSON();
-      if (data?.endpoint && data.keys?.p256dh && data.keys.auth) {
-        saveSubscription({
-          data: {
-            endpoint: data.endpoint,
-            keys: { p256dh: data.keys.p256dh, auth: data.keys.auth },
-          },
+    if (push === undefined || !isPushSupported()) return;
+    const sync = async () => {
+      let subscription = await getPushSubscription();
+      const action = pushSyncAction({
+        push,
+        permission: Notification.permission,
+        isSubscribed: !!subscription,
+        isOff: !!localStorage.getItem(PUSH_OFF_KEY),
+      });
+      if (!action) return;
+      if (action === "unsubscribe" && subscription) {
+        await deleteSubscription({
+          data: { endpoint: subscription.endpoint },
         });
+        await subscription.unsubscribe();
+      } else {
+        if (action === "subscribe" && vapidPublicKey)
+          subscription = await subscribeToPush(vapidPublicKey);
+        const data = subscription?.toJSON();
+        if (data?.endpoint && data.keys?.p256dh && data.keys.auth)
+          await saveSubscription({
+            data: {
+              endpoint: data.endpoint,
+              keys: { p256dh: data.keys.p256dh, auth: data.keys.auth },
+            },
+          });
       }
-    });
-  }, [isPushEnabled, saveSubscription]);
+      await queryClient.invalidateQueries({ queryKey: ["push-device"] });
+    };
+    sync().catch(() => undefined); // tried again on the next load
+  }, [push, vapidPublicKey, saveSubscription, deleteSubscription, queryClient]);
 
   // A modal blocks clicks outside it, e.g. the new-workspace one on first login.
   if (

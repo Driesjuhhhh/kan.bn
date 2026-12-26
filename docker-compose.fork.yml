@@ -1,0 +1,12 @@
+# Builds this fork instead of running the published images. See NOTIFICATIONS.md.
+# `pull_policy: build` keeps `docker compose pull` from replacing them.
+services:
+  migrate:
+    image: kan-fork-migrate:latest
+    pull_policy: build
+
+  web:
+    image: kan-fork:latest
+    pull_policy: build
+    build:
+      target: aio

@@ -2,18 +2,22 @@ import { createZodDto } from "nestjs-zod";
 import { z } from "zod";
 
 import { webhookEvents } from "@kan/db/schema";
-import { webhookUrlSchema } from "@kan/server/utils/webhook";
+import { publicUrlSchema, webhookUrlSchema } from "@kan/server/utils/webhook";
 
 const WebhookEventSchema = z.enum(webhookEvents);
 
 // webhookUrlSchema is zod 3 (packages/server), so it can't be nested in a zod 4
 // object; delegate to it so the SSRF rules stay in one place.
-export const WebhookUrlSchema = z.string().superRefine((url, ctx) => {
-  const result = webhookUrlSchema.safeParse(url);
-  if (!result.success)
-    for (const issue of result.error.issues)
-      ctx.addIssue({ code: "custom", message: issue.message });
-});
+const delegateTo = (schema: typeof webhookUrlSchema) =>
+  z.string().superRefine((url, ctx) => {
+    const result = schema.safeParse(url);
+    if (!result.success)
+      for (const issue of result.error.issues)
+        ctx.addIssue({ code: "custom", message: issue.message });
+  });
+
+const WebhookUrlSchema = delegateTo(webhookUrlSchema);
+export const PushEndpointSchema = delegateTo(publicUrlSchema);
 
 export const WebhookResponseSchema = z.object({
   publicId: z.string(),

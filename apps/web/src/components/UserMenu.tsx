@@ -3,12 +3,14 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Menu, Transition } from "@headlessui/react";
 import { t } from "@lingui/core/macro";
+import { useQueryClient } from "@tanstack/react-query";
 import { useTheme } from "next-themes";
 import posthog from "posthog-js";
 import { Fragment } from "react";
 import { HiCheck } from "react-icons/hi2";
 import { twMerge } from "tailwind-merge";
 
+import { getGetNotificationSettingsQueryKey } from "@kan/api-client/hooks";
 import { authClient } from "@kan/auth/client";
 
 import {
@@ -41,6 +43,7 @@ export default function UserMenu({
   onCloseSideNav,
 }: UserMenuProps) {
   const router = useRouter();
+  const queryClient = useQueryClient();
   const { theme, setTheme } = useTheme();
   const { openModal } = useModal();
   const { openLegend } = useKeyboardShortcuts();
@@ -58,6 +61,11 @@ export default function UserMenu({
         .catch(() => undefined);
     }
     await authClient.signOut();
+    // The next user must not be synced against this user's cached settings.
+    queryClient.removeQueries({
+      queryKey: getGetNotificationSettingsQueryKey(),
+    });
+    queryClient.removeQueries({ queryKey: ["push-device"] });
     if (posthog.__loaded) posthog.reset();
     router.push("/login");
   };

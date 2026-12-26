@@ -137,55 +137,61 @@ const hostOf = (url: string) =>
  * literal outside public address space. Hostnames are also resolved and
  * checked at delivery time (see sendWebhookToUrl).
  */
-export const webhookUrlSchema = z
-  .string()
-  .url()
-  .max(2048)
-  .refine(
-    (url) => {
-      try {
-        return new URL(url).protocol === "https:";
-      } catch {
-        return false;
-      }
-    },
-    { message: "Only HTTPS URLs are allowed" },
-  )
-  .refine(
-    (url) => {
-      try {
-        const host = hostOf(url);
-        return !(host === "localhost" || host.endsWith(".localhost"));
-      } catch {
-        return false;
-      }
-    },
-    { message: "Localhost URLs are not allowed" },
-  )
-  .refine(
-    (url) => {
-      try {
-        const host = hostOf(url);
-        return !(
-          host === "169.254.169.254" || host === "metadata.google.internal"
-        );
-      } catch {
-        return false;
-      }
-    },
-    { message: "Cloud metadata endpoints are not allowed" },
-  )
-  .refine(
-    (url) => {
-      try {
-        const host = hostOf(url);
-        return !isIP(host) || isAllowedIp(host);
-      } catch {
-        return false;
-      }
-    },
-    { message: "Private IP addresses are not allowed" },
-  );
+const httpsUrlSchema = (isAllowed: (ip: string) => boolean) =>
+  z
+    .string()
+    .url()
+    .max(2048)
+    .refine(
+      (url) => {
+        try {
+          return new URL(url).protocol === "https:";
+        } catch {
+          return false;
+        }
+      },
+      { message: "Only HTTPS URLs are allowed" },
+    )
+    .refine(
+      (url) => {
+        try {
+          const host = hostOf(url);
+          return !(host === "localhost" || host.endsWith(".localhost"));
+        } catch {
+          return false;
+        }
+      },
+      { message: "Localhost URLs are not allowed" },
+    )
+    .refine(
+      (url) => {
+        try {
+          const host = hostOf(url);
+          return !(
+            host === "169.254.169.254" || host === "metadata.google.internal"
+          );
+        } catch {
+          return false;
+        }
+      },
+      { message: "Cloud metadata endpoints are not allowed" },
+    )
+    .refine(
+      (url) => {
+        try {
+          const host = hostOf(url);
+          return !isIP(host) || isAllowed(host);
+        } catch {
+          return false;
+        }
+      },
+      { message: "Private IP addresses are not allowed" },
+    );
+
+export const webhookUrlSchema = httpsUrlSchema(isAllowedIp);
+
+/** Like webhookUrlSchema, but public addresses only, whatever the env says. */
+export const publicUrlSchema = httpsUrlSchema(isPublicIp);
 
 /** A delivery failure whose message is safe to show as-is. */
 class DeliveryError extends Error {}
@@ -195,38 +201,47 @@ class DeliveryError extends Error {}
  * check and the connection use the same resolution, so DNS rebinding can't
  * swap in an internal address after the check.
  */
-const checkedLookup: LookupFunction = (hostname, options, callback) => {
-  lookup(hostname, { all: true, verbatim: true }).then(
-    (addresses) => {
-      const first = addresses[0];
-      if (!first) {
-        callback(new DeliveryError("Could not resolve webhook host"), "", 4);
-      } else if (!addresses.every((a) => isAllowedIp(a.address))) {
-        callback(
-          new DeliveryError("Private IP addresses are not allowed"),
-          "",
-          4,
-        );
-      } else if (options.all) {
-        callback(null, addresses);
-      } else {
-        callback(null, first.address, first.family);
-      }
-    },
-    () => callback(new DeliveryError("Could not resolve webhook host"), "", 4),
-  );
-};
+const checkedLookup =
+  (isAllowed: (ip: string) => boolean): LookupFunction =>
+  (hostname, options, callback) => {
+    lookup(hostname, { all: true, verbatim: true }).then(
+      (addresses) => {
+        const first = addresses[0];
+        if (!first) {
+          callback(new DeliveryError("Could not resolve webhook host"), "", 4);
+        } else if (!addresses.every((a) => isAllowed(a.address))) {
+          callback(
+            new DeliveryError("Private IP addresses are not allowed"),
+            "",
+            4,
+          );
+        } else if (options.all) {
+          callback(null, addresses);
+        } else {
+          callback(null, first.address, first.family);
+        }
+      },
+      () =>
+        callback(new DeliveryError("Could not resolve webhook host"), "", 4),
+    );
+  };
 
 /** POSTs without following redirects, connecting only to allowed addresses. */
 function post(
   url: string,
   headers: Record<string, string | number>,
   body: string | Buffer,
+  isAllowed = isAllowedIp,
 ): Promise<{ status: number; statusText: string }> {
   return new Promise((resolve, reject) => {
     const req = request(
       url,
-      { method: "POST", headers, lookup: checkedLookup, agent: false },
+      {
+        method: "POST",
+        headers,
+        lookup: checkedLookup(isAllowed),
+        agent: false,
+      },
       (res) => {
         res.resume();
         resolve({
@@ -246,8 +261,8 @@ function post(
 }
 
 /**
- * POST to a user-supplied URL (e.g. a push endpoint) behind the same SSRF
- * guard as webhooks. Throws on a disallowed URL or address.
+ * POST to a user-supplied URL (e.g. a push endpoint). Only public addresses:
+ * WEBHOOK_ALLOW_PRIVATE_IPS doesn't apply. Throws on a disallowed one.
  */
 export async function postToPublicUrl(
   url: string,
@@ -255,7 +270,7 @@ export async function postToPublicUrl(
   body: string | Buffer,
 ) {
   // IP literals never reach checkedLookup, so the schema check is required.
-  return post(webhookUrlSchema.parse(url), headers, body);
+  return post(publicUrlSchema.parse(url), headers, body, isPublicIp);
 }
 
 /**

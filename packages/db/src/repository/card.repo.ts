@@ -990,35 +990,46 @@ export const getWorkspaceAndCardIdByCardPublicId = async (
     : null;
 };
 
-// The single UPDATE is the lock: Postgres re-checks reminderSentAt on a row
-// another tick or replica just wrote, so each reminder is claimed once.
-export const claimDueReminders = (db: dbClient, now: Date) =>
-  db
+// Locks and marks in one statement; SKIP LOCKED lets another tick or replica
+// take the next batch, so each reminder is claimed once.
+export const claimDueReminders = (db: dbClient, now: Date, limit: number) => {
+  // A CTE with a row lock is never inlined, so the limit holds.
+  const batch = db.$with("due_batch").as(
+    db
+      .select({ id: cards.id })
+      .from(cards)
+      .where(
+        and(
+          isNull(cards.reminderSentAt),
+          isNull(cards.deletedAt),
+          isNull(cards.archivedAt),
+          sql`${cards.dueDate} - ${cards.reminderMinutes} * interval '1 minute' <= ${sql.param(now, cards.dueDate)}`,
+          gte(cards.dueDate, new Date(now.getTime() - 24 * 60 * 60 * 1000)),
+          inArray(
+            cards.listId,
+            db
+              .select({ id: lists.id })
+              .from(lists)
+              .innerJoin(boards, eq(boards.id, lists.boardId))
+              .where(
+                and(
+                  isNull(lists.deletedAt),
+                  isNull(boards.deletedAt),
+                  eq(boards.isArchived, false),
+                ),
+              ),
+          ),
+        ),
+      )
+      .limit(limit)
+      .for("update", { skipLocked: true }),
+  );
+
+  return db
+    .with(batch)
     .update(cards)
     .set({ reminderSentAt: now })
-    .where(
-      and(
-        isNull(cards.reminderSentAt),
-        isNull(cards.deletedAt),
-        isNull(cards.archivedAt),
-        sql`${cards.dueDate} - ${cards.reminderMinutes} * interval '1 minute' <= ${sql.param(now, cards.dueDate)}`,
-        gte(cards.dueDate, new Date(now.getTime() - 24 * 60 * 60 * 1000)),
-        inArray(
-          cards.listId,
-          db
-            .select({ id: lists.id })
-            .from(lists)
-            .innerJoin(boards, eq(boards.id, lists.boardId))
-            .where(
-              and(
-                isNull(lists.deletedAt),
-                isNull(boards.deletedAt),
-                eq(boards.isArchived, false),
-              ),
-            ),
-        ),
-      ),
-    )
+    .where(inArray(cards.id, db.select({ id: batch.id }).from(batch)))
     .returning({
       id: cards.id,
       publicId: cards.publicId,
@@ -1027,6 +1038,7 @@ export const claimDueReminders = (db: dbClient, now: Date) =>
       listId: cards.listId,
       createdBy: cards.createdBy,
     });
+};
 
 /** The board of a card's list, and the assigned members (or else the creator). */
 export const getReminderTargets = async (

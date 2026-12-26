@@ -14,6 +14,8 @@ import { postToPublicUrl } from "./webhook";
 
 const log = createLogger("reminders");
 
+const BATCH_SIZE = 50;
+
 type ClaimedCard = Awaited<
   ReturnType<typeof cardRepo.claimDueReminders>
 >[number];
@@ -132,17 +134,20 @@ export async function sendDueReminders(
   now = new Date(),
 ): Promise<void> {
   try {
-    const due = await cardRepo.claimDueReminders(db, now);
-    for (const card of due) {
-      try {
-        await remind(db, card, now);
-      } catch (error) {
-        log.error(
-          { err: error, cardPublicId: card.publicId },
-          "Reminder failed",
-        );
-      }
-    }
+    let due: ClaimedCard[];
+    do {
+      due = await cardRepo.claimDueReminders(db, now, BATCH_SIZE);
+      await Promise.all(
+        due.map((card) =>
+          remind(db, card, now).catch((error: unknown) =>
+            log.error(
+              { err: error, cardPublicId: card.publicId },
+              "Reminder failed",
+            ),
+          ),
+        ),
+      );
+    } while (due.length === BATCH_SIZE);
   } catch (error) {
     log.error({ err: error }, "Failed to send due reminders");
   }

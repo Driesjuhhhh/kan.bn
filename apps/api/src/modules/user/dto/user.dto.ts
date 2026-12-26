@@ -1,7 +1,7 @@
 import { createZodDto } from "nestjs-zod";
 import { z } from "zod";
 
-import { WebhookUrlSchema } from "../../webhook/dto/webhook.dto.js";
+import { PushEndpointSchema } from "../../webhook/dto/webhook.dto.js";
 
 export const UserResponseSchema = z.object({
   id: z.string(),
@@ -58,7 +58,7 @@ export class UpdateNotificationSettingsDto extends createZodDto(
 ) {}
 
 export const PushSubscriptionSchema = z.object({
-  endpoint: WebhookUrlSchema,
+  endpoint: PushEndpointSchema,
   keys: z.object({
     p256dh: z.string().min(1).max(512),
     auth: z.string().min(1).max(512),

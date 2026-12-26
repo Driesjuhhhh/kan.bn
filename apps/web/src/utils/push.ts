@@ -4,6 +4,21 @@ export const isPushSupported = () =>
   "PushManager" in window &&
   "Notification" in window;
 
+// Set by the toggle, so a later login doesn't turn this device back on.
+export const PUSH_OFF_KEY = "push-off-on-this-device";
+
+/** What to do with this browser's subscription once the settings are known. */
+export const pushSyncAction = (state: {
+  push: boolean;
+  permission: NotificationPermission;
+  isSubscribed: boolean;
+  isOff: boolean;
+}) => {
+  if (!state.push) return state.isSubscribed ? "unsubscribe" : null;
+  if (state.permission !== "granted" || state.isOff) return null;
+  return state.isSubscribed ? "save" : "subscribe";
+};
+
 export const getPushSubscription = async () => {
   const registration = await navigator.serviceWorker.getRegistration("/");
   return (await registration?.pushManager.getSubscription()) ?? null;

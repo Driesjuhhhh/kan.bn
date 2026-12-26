@@ -8,6 +8,7 @@ import {
   createCardWebhookPayload,
   isPublicIp,
   postToPublicUrl,
+  publicUrlSchema,
   sendWebhooksForWorkspace,
   sendWebhookToUrl,
   webhookUrlSchema,
@@ -831,6 +832,24 @@ describe("postToPublicUrl", () => {
 
   it("refuses a hostname that resolves to a private address", async () => {
     mockLookup.mockResolvedValueOnce([{ address: "127.0.0.1", family: 4 }]);
+    respondWith({ status: 201 });
+    await expect(
+      postToPublicUrl("https://push.example.com/1", {}, "x"),
+    ).rejects.toThrow("Private IP addresses are not allowed");
+  });
+});
+
+describe("public-only push endpoints", () => {
+  afterEach(() => vi.unstubAllEnvs());
+
+  it("ignores WEBHOOK_ALLOW_PRIVATE_IPS, which webhooks still honour", async () => {
+    vi.stubEnv("WEBHOOK_ALLOW_PRIVATE_IPS", "true");
+    mockRequest.mockClear();
+
+    expect(webhookUrlSchema.safeParse("https://10.0.0.1/x").success).toBe(true);
+    expect(publicUrlSchema.safeParse("https://10.0.0.1/x").success).toBe(false);
+
+    mockLookup.mockResolvedValueOnce([{ address: "192.168.1.5", family: 4 }]);
     respondWith({ status: 201 });
     await expect(
       postToPublicUrl("https://push.example.com/1", {}, "x"),
