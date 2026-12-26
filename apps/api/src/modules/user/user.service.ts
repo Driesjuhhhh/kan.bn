@@ -6,6 +6,7 @@ import {
   PayloadTooLargeException,
 } from "@nestjs/common";
 
+import * as pushSubscriptionRepo from "@kan/db/repository/pushSubscription.repo";
 import * as userRepo from "@kan/db/repository/user.repo";
 import { generateAvatarUrl, uploadObject } from "@kan/shared/utils";
 
@@ -44,6 +45,59 @@ export class UserService {
     );
 
     return this.getUser(input);
+  }
+
+  async getNotificationSettings(input: { userId: string }) {
+    const user = await assertFound(
+      userRepo.getNotificationPreferences(db, input.userId),
+      `User not found`,
+    );
+    const { VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY, VAPID_SUBJECT } = process.env;
+
+    return {
+      push: user.pushNotifications,
+      email: user.emailNotifications,
+      emailAvailable: Boolean(
+        process.env.SMTP_HOST &&
+        process.env.EMAIL_FROM &&
+        process.env.NEXT_PUBLIC_DISABLE_EMAIL?.toLowerCase() !== "true",
+      ),
+      vapidPublicKey:
+        VAPID_PUBLIC_KEY && VAPID_PRIVATE_KEY && VAPID_SUBJECT
+          ? VAPID_PUBLIC_KEY
+          : null,
+    };
+  }
+
+  async updateNotificationSettings(input: {
+    userId: string;
+    push?: boolean;
+    email?: boolean;
+  }) {
+    // Drizzle refuses an update with nothing to set.
+    if (input.push !== undefined || input.email !== undefined)
+      await userRepo.update(db, input.userId, {
+        pushNotifications: input.push,
+        emailNotifications: input.email,
+      });
+
+    return this.getNotificationSettings(input);
+  }
+
+  async createPushSubscription(input: {
+    userId: string;
+    endpoint: string;
+    keys: { p256dh: string; auth: string };
+  }) {
+    await pushSubscriptionRepo.upsert(db, {
+      userId: input.userId,
+      endpoint: input.endpoint,
+      ...input.keys,
+    });
+  }
+
+  async deletePushSubscription(input: { userId: string; endpoint: string }) {
+    await pushSubscriptionRepo.remove(db, input);
   }
 
   async setPassword(input: {

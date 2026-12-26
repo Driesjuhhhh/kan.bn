@@ -4554,6 +4554,182 @@
         ]
       }
     },
+    "/users/me/notifications": {
+      "get": {
+        "operationId": "getNotificationSettings",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotificationSettingsDto_Output"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "Get the current user's notification settings",
+        "tags": [
+          "Users"
+        ],
+        "x-internal": true
+      },
+      "patch": {
+        "operationId": "updateNotificationSettings",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateNotificationSettingsDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotificationSettingsDto_Output"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "Update the current user's notification settings",
+        "tags": [
+          "Users"
+        ],
+        "x-internal": true
+      }
+    },
+    "/users/me/push-subscriptions": {
+      "post": {
+        "operationId": "createPushSubscription",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PushSubscriptionDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "Register this browser for push notifications",
+        "tags": [
+          "Users"
+        ],
+        "x-internal": true
+      },
+      "delete": {
+        "operationId": "deletePushSubscription",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeletePushSubscriptionDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "summary": "Unregister a browser from push notifications",
+        "tags": [
+          "Users"
+        ],
+        "x-internal": true
+      }
+    },
     "/users/me/password": {
       "post": {
         "operationId": "setPassword",
@@ -6194,6 +6370,10 @@
                         "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
                         "nullable": true
                       },
+                      "reminderMinutes": {
+                        "type": "number",
+                        "nullable": true
+                      },
                       "labelPublicIds": {
                         "type": "array",
                         "items": {
@@ -6326,6 +6506,7 @@
                       "index",
                       "cardNumber",
                       "dueDate",
+                      "reminderMinutes",
                       "labelPublicIds",
                       "memberPublicIds",
                       "attachments",
@@ -6646,6 +6827,10 @@
                         "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
                         "nullable": true
                       },
+                      "reminderMinutes": {
+                        "type": "number",
+                        "nullable": true
+                      },
                       "labelPublicIds": {
                         "type": "array",
                         "items": {
@@ -6737,6 +6922,7 @@
                       "description",
                       "index",
                       "dueDate",
+                      "reminderMinutes",
                       "labelPublicIds",
                       "attachments",
                       "checklists",
@@ -7012,6 +7198,13 @@
             "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
             "description": "Due date in ISO 8601, e.g. 2026-12-31T17:00:00Z.",
             "nullable": true
+          },
+          "reminderMinutes": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 40320,
+            "description": "Send a reminder this many minutes before the due date (0 = at the due time, max 40320).",
+            "nullable": true
           }
         },
         "required": [
@@ -7047,6 +7240,10 @@
             "type": "string",
             "format": "date-time",
             "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+            "nullable": true
+          },
+          "reminderMinutes": {
+            "type": "number",
             "nullable": true
           },
           "createdBy": {
@@ -7314,6 +7511,7 @@
           "cardNumber",
           "index",
           "dueDate",
+          "reminderMinutes",
           "createdBy",
           "archivedAt",
           "labels",
@@ -7360,6 +7558,13 @@
             "format": "date-time",
             "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
             "description": "Due date in ISO 8601, e.g. 2026-12-31T17:00:00Z, or null to clear it.",
+            "nullable": true
+          },
+          "reminderMinutes": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 40320,
+            "description": "Send a reminder this many minutes before the due date (0 = at the due time, max 40320), or null for none.",
             "nullable": true
           }
         }
@@ -8722,6 +8927,88 @@
             "type": "string"
           }
         }
+      },
+      "NotificationSettingsDto_Output": {
+        "type": "object",
+        "properties": {
+          "push": {
+            "type": "boolean"
+          },
+          "email": {
+            "type": "boolean"
+          },
+          "emailAvailable": {
+            "type": "boolean",
+            "description": "Whether this instance can send e-mail."
+          },
+          "vapidPublicKey": {
+            "description": "Key to subscribe to web push. Null if push isn't configured.",
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "push",
+          "email",
+          "emailAvailable",
+          "vapidPublicKey"
+        ]
+      },
+      "UpdateNotificationSettingsDto": {
+        "type": "object",
+        "properties": {
+          "push": {
+            "description": "Send reminders as push messages.",
+            "type": "boolean"
+          },
+          "email": {
+            "description": "Send reminders by e-mail.",
+            "type": "boolean"
+          }
+        }
+      },
+      "PushSubscriptionDto": {
+        "type": "object",
+        "properties": {
+          "endpoint": {
+            "type": "string"
+          },
+          "keys": {
+            "type": "object",
+            "properties": {
+              "p256dh": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512
+              },
+              "auth": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512
+              }
+            },
+            "required": [
+              "p256dh",
+              "auth"
+            ]
+          }
+        },
+        "required": [
+          "endpoint",
+          "keys"
+        ]
+      },
+      "DeletePushSubscriptionDto": {
+        "type": "object",
+        "properties": {
+          "endpoint": {
+            "type": "string",
+            "maxLength": 2048
+          }
+        },
+        "required": [
+          "endpoint"
+        ]
       },
       "SetPasswordDto": {
         "type": "object",

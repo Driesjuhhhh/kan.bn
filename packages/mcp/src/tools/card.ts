@@ -16,6 +16,13 @@ export function registerCardTools(server: McpServer, client: KanClient): void {
           .optional()
           .describe("Card description (markdown supported)"),
         dueDate: z.string().optional().describe("Due date in ISO 8601 format"),
+        reminderMinutes: z
+          .number()
+          .int()
+          .min(0)
+          .max(40320)
+          .optional()
+          .describe("Remind this many minutes before the due date"),
         labelPublicIds: z
           .array(z.string())
           .optional()
@@ -35,6 +42,7 @@ export function registerCardTools(server: McpServer, client: KanClient): void {
       title,
       description,
       dueDate,
+      reminderMinutes,
       labelPublicIds,
       memberPublicIds,
       position,
@@ -44,6 +52,7 @@ export function registerCardTools(server: McpServer, client: KanClient): void {
         title,
         description: description ?? "",
         dueDate,
+        reminderMinutes,
         labelPublicIds: labelPublicIds ?? [],
         memberPublicIds: memberPublicIds ?? [],
         position: position ?? "end",
@@ -85,6 +94,16 @@ export function registerCardTools(server: McpServer, client: KanClient): void {
           .nullable()
           .optional()
           .describe("Due date in ISO 8601, or null to clear"),
+        reminderMinutes: z
+          .number()
+          .int()
+          .min(0)
+          .max(40320)
+          .nullable()
+          .optional()
+          .describe(
+            "Remind this many minutes before the due date, or null for none",
+          ),
         listPublicId: z
           .string()
           .optional()

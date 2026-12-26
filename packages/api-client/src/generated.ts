@@ -291,6 +291,8 @@ export type BoardDetailDtoOutputListsItemCardsItem = {
      * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
      */
   dueDate: string | null;
+  /** @nullable */
+  reminderMinutes: number | null;
   /** The card's labels, found in the board's labels. */
   labelPublicIds: string[];
   /** The card's members, found in the board's members. */
@@ -480,6 +482,8 @@ export type BoardBySlugDtoOutputListsItemCardsItem = {
      * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
      */
   dueDate: string | null;
+  /** @nullable */
+  reminderMinutes: number | null;
   /** The card's labels, found in the board's labels. */
   labelPublicIds: string[];
   attachments: BoardBySlugDtoOutputListsItemCardsItemAttachmentsItem[];
@@ -668,6 +672,13 @@ export interface CreateCardDto {
      * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
      */
   dueDate?: string | null;
+  /**
+     * Send a reminder this many minutes before the due date (0 = at the due time, max 40320).
+     * @minimum 0
+     * @maximum 40320
+     * @nullable
+     */
+  reminderMinutes?: number | null;
 }
 
 export type CardDetailDtoOutputLabelsItem = {
@@ -778,6 +789,8 @@ export interface CardDetailDtoOutput {
      */
   dueDate: string | null;
   /** @nullable */
+  reminderMinutes: number | null;
+  /** @nullable */
   createdBy: string | null;
   /**
      * @nullable
@@ -823,6 +836,13 @@ export interface UpdateCardDto {
      * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
      */
   dueDate?: string | null;
+  /**
+     * Send a reminder this many minutes before the due date (0 = at the due time, max 40320), or null for none.
+     * @minimum 0
+     * @maximum 40320
+     * @nullable
+     */
+  reminderMinutes?: number | null;
 }
 
 export interface DuplicateCardDto {
@@ -1524,6 +1544,48 @@ export interface UpdateUserDto {
   name?: string;
   /** New avatar image URL. */
   image?: string;
+}
+
+export interface NotificationSettingsDtoOutput {
+  push: boolean;
+  email: boolean;
+  /** Whether this instance can send e-mail. */
+  emailAvailable: boolean;
+  /**
+     * Key to subscribe to web push. Null if push isn't configured.
+     * @nullable
+     */
+  vapidPublicKey: string | null;
+}
+
+export interface UpdateNotificationSettingsDto {
+  /** Send reminders as push messages. */
+  push?: boolean;
+  /** Send reminders by e-mail. */
+  email?: boolean;
+}
+
+export type PushSubscriptionDtoKeys = {
+  /**
+     * @minLength 1
+     * @maxLength 512
+     */
+  p256dh: string;
+  /**
+     * @minLength 1
+     * @maxLength 512
+     */
+  auth: string;
+};
+
+export interface PushSubscriptionDto {
+  endpoint: string;
+  keys: PushSubscriptionDtoKeys;
+}
+
+export interface DeletePushSubscriptionDto {
+  /** @maxLength 2048 */
+  endpoint: string;
 }
 
 export interface SetPasswordDto {
@@ -11332,6 +11394,437 @@ export const useUpdateUser = <TError = ApiError,
         TContext
       > => {
       return useMutation(getUpdateUserMutationOptions(options), queryClient);
+    }
+
+export type getNotificationSettingsResponse200 = {
+  data: NotificationSettingsDtoOutput
+  status: 200
+}
+
+export type getNotificationSettingsResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type getNotificationSettingsResponseSuccess = (getNotificationSettingsResponse200) & {
+  headers: Headers;
+};
+export type getNotificationSettingsResponseError = (getNotificationSettingsResponseDefault) & {
+  headers: Headers;
+};
+
+export const getGetNotificationSettingsUrl = () => {
+
+
+
+
+  return `/users/me/notifications`
+}
+
+/**
+ * @summary Get the current user's notification settings
+ */
+export const getNotificationSettings = async ( options?: Parameters<typeof customFetch>[1]): Promise<getNotificationSettingsResponseSuccess> => {
+
+  return customFetch<getNotificationSettingsResponseSuccess>(getGetNotificationSettingsUrl(),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetNotificationSettingsQueryKey = () => {
+    return [
+    `/users/me/notifications`
+    ] as const;
+    }
+
+
+export const getGetNotificationSettingsQueryOptions = <TData = Awaited<ReturnType<typeof getNotificationSettings>>, TError = ApiError>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getNotificationSettings>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetNotificationSettingsQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getNotificationSettings>>> = ({ signal }) => getNotificationSettings({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getNotificationSettings>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetNotificationSettingsQueryResult = NonNullable<Awaited<ReturnType<typeof getNotificationSettings>>>
+export type GetNotificationSettingsQueryError = ApiError
+
+
+/** @summary Get the current user's notification settings */
+export function useGetNotificationSettings<TData = Awaited<ReturnType<typeof getNotificationSettings>>, TError = ApiError>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getNotificationSettings>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getNotificationSettings>>,
+          TError,
+          Awaited<ReturnType<typeof getNotificationSettings>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Get the current user's notification settings */
+export function useGetNotificationSettings<TData = Awaited<ReturnType<typeof getNotificationSettings>>, TError = ApiError>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getNotificationSettings>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getNotificationSettings>>,
+          TError,
+          Awaited<ReturnType<typeof getNotificationSettings>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Get the current user's notification settings */
+export function useGetNotificationSettings<TData = Awaited<ReturnType<typeof getNotificationSettings>>, TError = ApiError>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getNotificationSettings>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Get the current user's notification settings */
+export function useGetNotificationSettings<TData = Awaited<ReturnType<typeof getNotificationSettings>>, TError = ApiError>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getNotificationSettings>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetNotificationSettingsQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type updateNotificationSettingsResponse200 = {
+  data: NotificationSettingsDtoOutput
+  status: 200
+}
+
+export type updateNotificationSettingsResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 200>
+}
+
+export type updateNotificationSettingsResponseSuccess = (updateNotificationSettingsResponse200) & {
+  headers: Headers;
+};
+export type updateNotificationSettingsResponseError = (updateNotificationSettingsResponseDefault) & {
+  headers: Headers;
+};
+
+export const getUpdateNotificationSettingsUrl = () => {
+
+
+
+
+  return `/users/me/notifications`
+}
+
+/**
+ * @summary Update the current user's notification settings
+ */
+export const updateNotificationSettings = async (updateNotificationSettingsDto: UpdateNotificationSettingsDto, options?: Parameters<typeof customFetch>[1]): Promise<updateNotificationSettingsResponseSuccess> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<updateNotificationSettingsResponseSuccess>(getUpdateNotificationSettingsUrl(),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(updateNotificationSettingsDto)
+  }
+);}
+
+
+
+
+
+export const getUpdateNotificationSettingsMutationKey = () => ['updateNotificationSettings'] as const;
+
+export const getUpdateNotificationSettingsMutationOptions = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateNotificationSettings>>, TError,UpdateNotificationSettingsMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof updateNotificationSettings>>, TError,UpdateNotificationSettingsMutationVariables, TContext> => {
+
+const mutationKey = getUpdateNotificationSettingsMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updateNotificationSettings>>, UpdateNotificationSettingsMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  updateNotificationSettings(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type UpdateNotificationSettingsMutationResult = NonNullable<Awaited<ReturnType<typeof updateNotificationSettings>>>
+    export type UpdateNotificationSettingsMutationBody = UpdateNotificationSettingsDto
+    export type UpdateNotificationSettingsMutationError = ApiError
+    export type UpdateNotificationSettingsMutationVariables = {data: UpdateNotificationSettingsDto}
+
+    /** @summary Update the current user's notification settings */
+export const useUpdateNotificationSettings = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateNotificationSettings>>, TError,UpdateNotificationSettingsMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof updateNotificationSettings>>,
+        TError,
+        UpdateNotificationSettingsMutationVariables,
+        TContext
+      > => {
+      return useMutation(getUpdateNotificationSettingsMutationOptions(options), queryClient);
+    }
+
+export type createPushSubscriptionResponse204 = {
+  data: void
+  status: 204
+}
+
+export type createPushSubscriptionResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 204>
+}
+
+export type createPushSubscriptionResponseSuccess = (createPushSubscriptionResponse204) & {
+  headers: Headers;
+};
+export type createPushSubscriptionResponseError = (createPushSubscriptionResponseDefault) & {
+  headers: Headers;
+};
+
+export const getCreatePushSubscriptionUrl = () => {
+
+
+
+
+  return `/users/me/push-subscriptions`
+}
+
+/**
+ * @summary Register this browser for push notifications
+ */
+export const createPushSubscription = async (pushSubscriptionDto: PushSubscriptionDto, options?: Parameters<typeof customFetch>[1]): Promise<createPushSubscriptionResponseSuccess> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<createPushSubscriptionResponseSuccess>(getCreatePushSubscriptionUrl(),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(pushSubscriptionDto)
+  }
+);}
+
+
+
+
+
+export const getCreatePushSubscriptionMutationKey = () => ['createPushSubscription'] as const;
+
+export const getCreatePushSubscriptionMutationOptions = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createPushSubscription>>, TError,CreatePushSubscriptionMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof createPushSubscription>>, TError,CreatePushSubscriptionMutationVariables, TContext> => {
+
+const mutationKey = getCreatePushSubscriptionMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createPushSubscription>>, CreatePushSubscriptionMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  createPushSubscription(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CreatePushSubscriptionMutationResult = NonNullable<Awaited<ReturnType<typeof createPushSubscription>>>
+    export type CreatePushSubscriptionMutationBody = PushSubscriptionDto
+    export type CreatePushSubscriptionMutationError = ApiError
+    export type CreatePushSubscriptionMutationVariables = {data: PushSubscriptionDto}
+
+    /** @summary Register this browser for push notifications */
+export const useCreatePushSubscription = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createPushSubscription>>, TError,CreatePushSubscriptionMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof createPushSubscription>>,
+        TError,
+        CreatePushSubscriptionMutationVariables,
+        TContext
+      > => {
+      return useMutation(getCreatePushSubscriptionMutationOptions(options), queryClient);
+    }
+
+export type deletePushSubscriptionResponse204 = {
+  data: void
+  status: 204
+}
+
+export type deletePushSubscriptionResponseDefault = {
+  data: ApiError
+  status: Exclude<HTTPStatusCodes, 204>
+}
+
+export type deletePushSubscriptionResponseSuccess = (deletePushSubscriptionResponse204) & {
+  headers: Headers;
+};
+export type deletePushSubscriptionResponseError = (deletePushSubscriptionResponseDefault) & {
+  headers: Headers;
+};
+
+export const getDeletePushSubscriptionUrl = () => {
+
+
+
+
+  return `/users/me/push-subscriptions`
+}
+
+/**
+ * @summary Unregister a browser from push notifications
+ */
+export const deletePushSubscription = async (deletePushSubscriptionDto: DeletePushSubscriptionDto, options?: Parameters<typeof customFetch>[1]): Promise<deletePushSubscriptionResponseSuccess> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<deletePushSubscriptionResponseSuccess>(getDeletePushSubscriptionUrl(),
+  {
+      credentials: 'include',
+    ...options,
+    method: 'DELETE',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(deletePushSubscriptionDto)
+  }
+);}
+
+
+
+
+
+export const getDeletePushSubscriptionMutationKey = () => ['deletePushSubscription'] as const;
+
+export const getDeletePushSubscriptionMutationOptions = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deletePushSubscription>>, TError,DeletePushSubscriptionMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof deletePushSubscription>>, TError,DeletePushSubscriptionMutationVariables, TContext> => {
+
+const mutationKey = getDeletePushSubscriptionMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof deletePushSubscription>>, DeletePushSubscriptionMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  deletePushSubscription(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type DeletePushSubscriptionMutationResult = NonNullable<Awaited<ReturnType<typeof deletePushSubscription>>>
+    export type DeletePushSubscriptionMutationBody = DeletePushSubscriptionDto
+    export type DeletePushSubscriptionMutationError = ApiError
+    export type DeletePushSubscriptionMutationVariables = {data: DeletePushSubscriptionDto}
+
+    /** @summary Unregister a browser from push notifications */
+export const useDeletePushSubscription = <TError = ApiError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deletePushSubscription>>, TError,DeletePushSubscriptionMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof deletePushSubscription>>,
+        TError,
+        DeletePushSubscriptionMutationVariables,
+        TContext
+      > => {
+      return useMutation(getDeletePushSubscriptionMutationOptions(options), queryClient);
     }
 
 export type setPasswordResponse204 = {

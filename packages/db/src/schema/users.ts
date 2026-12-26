@@ -27,6 +27,8 @@ export const users = pgTable("user", {
   createdAt: timestamp("createdAt").notNull().defaultNow(),
   updatedAt: timestamp("updatedAt").notNull().defaultNow(),
   stripeCustomerId: varchar("stripeCustomerId", { length: 255 }),
+  pushNotifications: boolean("pushNotifications").notNull().default(false),
+  emailNotifications: boolean("emailNotifications").notNull().default(false),
 }).enableRLS();
 
 export const usersRelations = relations(users, ({ many }) => ({

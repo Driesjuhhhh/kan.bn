@@ -106,6 +106,7 @@ const boardDetailCardSchema = z.object({
   index: z.number(),
   cardNumber: z.number().nullable(),
   dueDate: z.iso.datetime().nullable(),
+  reminderMinutes: z.number().nullable(),
   labelPublicIds: z
     .array(z.string())
     .describe("The card's labels, found in the board's labels."),
@@ -243,6 +244,7 @@ export const BoardBySlugSchema = z.object({
           description: z.string().nullable(),
           index: z.number(),
           dueDate: z.iso.datetime().nullable(),
+          reminderMinutes: z.number().nullable(),
           labelPublicIds: z
             .array(z.string())
             .describe("The card's labels, found in the board's labels."),

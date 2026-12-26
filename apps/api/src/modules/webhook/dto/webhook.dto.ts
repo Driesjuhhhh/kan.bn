@@ -8,7 +8,7 @@ const WebhookEventSchema = z.enum(webhookEvents);
 
 // webhookUrlSchema is zod 3 (packages/server), so it can't be nested in a zod 4
 // object; delegate to it so the SSRF rules stay in one place.
-const WebhookUrlSchema = z.string().superRefine((url, ctx) => {
+export const WebhookUrlSchema = z.string().superRefine((url, ctx) => {
   const result = webhookUrlSchema.safeParse(url);
   if (!result.success)
     for (const issue of result.error.issues)

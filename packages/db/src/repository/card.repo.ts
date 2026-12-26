@@ -72,6 +72,7 @@ export const create = async (
     workspaceId: number;
     position: "start" | "end" | Slot;
     dueDate?: Date | null;
+    reminderMinutes?: number | null;
   },
 ) => {
   return db.transaction(async (tx) => {
@@ -107,6 +108,7 @@ export const create = async (
         position,
         cardNumber,
         dueDate: cardInput.dueDate ?? null,
+        reminderMinutes: cardInput.reminderMinutes ?? null,
       })
       .returning({
         id: cards.id,
@@ -285,17 +287,30 @@ export const update = async (
     title?: string;
     description?: string | null;
     dueDate?: Date | null;
+    reminderMinutes?: number | null;
   },
   args: {
     cardPublicId: string;
   },
 ) => {
+  // Re-arm the reminder only when its timing really changes.
+  const changed = (["dueDate", "reminderMinutes"] as const)
+    .filter((key) => cardInput[key] !== undefined)
+    .map(
+      (key) =>
+        sql`${cards[key]} is distinct from ${sql.param(cardInput[key], cards[key])}`,
+    );
+
   const [result] = await db
     .update(cards)
     .set({
       title: cardInput.title,
       description: cardInput.description,
       dueDate: cardInput.dueDate !== undefined ? cardInput.dueDate : undefined,
+      reminderMinutes: cardInput.reminderMinutes,
+      reminderSentAt: changed.length
+        ? sql`case when ${sql.join(changed, sql` or `)} then null else ${cards.reminderSentAt} end`
+        : undefined,
       updatedAt: new Date(),
     })
     .where(and(eq(cards.publicId, args.cardPublicId), isNull(cards.deletedAt)))
@@ -305,6 +320,7 @@ export const update = async (
       title: cards.title,
       description: cards.description,
       dueDate: cards.dueDate,
+      reminderMinutes: cards.reminderMinutes,
     });
 
   return result;
@@ -319,6 +335,7 @@ export const getByPublicId = (db: dbClient, cardPublicId: string) => {
       description: true,
       listId: true,
       dueDate: true,
+      reminderMinutes: true,
       archivedAt: true,
       deletedAt: true,
     },
@@ -509,6 +526,7 @@ export const getWithListAndMembersByPublicId = async (
       title: true,
       description: true,
       dueDate: true,
+      reminderMinutes: true,
       createdBy: true,
       cardNumber: true,
       listId: true,
@@ -695,6 +713,7 @@ export const reorder = async (
         title: true,
         description: true,
         dueDate: true,
+        reminderMinutes: true,
       },
       where: eq(cards.id, card.id),
     });

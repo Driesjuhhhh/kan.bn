@@ -11,6 +11,13 @@ const dueDateInput = isoDate
   .transform((value) => new Date(value))
   .nullable()
   .optional();
+const reminderMinutesInput = z
+  .number()
+  .int()
+  .min(0)
+  .max(40320)
+  .nullable()
+  .optional();
 
 const labelSchema = z.object({
   publicId: z.string(),
@@ -74,6 +81,9 @@ export const CreateCardSchema = z.object({
   dueDate: dueDateInput.describe(
     "Due date in ISO 8601, e.g. 2026-12-31T17:00:00Z.",
   ),
+  reminderMinutes: reminderMinutesInput.describe(
+    "Send a reminder this many minutes before the due date (0 = at the due time, max 40320).",
+  ),
 });
 
 export class CreateCardDto extends createZodDto(CreateCardSchema) {}
@@ -113,6 +123,9 @@ export const UpdateCardSchema = z.object({
     .describe("Public ID of a list to move the card to."),
   dueDate: dueDateInput.describe(
     "Due date in ISO 8601, e.g. 2026-12-31T17:00:00Z, or null to clear it.",
+  ),
+  reminderMinutes: reminderMinutesInput.describe(
+    "Send a reminder this many minutes before the due date (0 = at the due time, max 40320), or null for none.",
   ),
 });
 
@@ -192,6 +205,7 @@ export const CardDetailSchema = z.object({
   cardNumber: z.number().nullable(),
   index: z.number(),
   dueDate: isoDate.nullable(),
+  reminderMinutes: z.number().nullable(),
   createdBy: z.string().nullable(),
   archivedAt: isoDate.nullable(),
   labels: z.array(labelSchema),

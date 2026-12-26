@@ -43,6 +43,7 @@ const list = {
 const cardDetail = {
   publicId: "card_1234567",
   dueDate: new Date("2026-03-01T00:00:00.000Z"),
+  reminderMinutes: null,
   attachments: [],
   members: [{ publicId: "member_1234", email: "ann@example.com" }],
 };
@@ -442,6 +443,7 @@ describe("CardService.update", () => {
     title: "Old",
     description: null,
     dueDate: null,
+    reminderMinutes: null,
     listId: 7,
     archivedAt: null,
     deletedAt: null,
@@ -453,6 +455,7 @@ describe("CardService.update", () => {
     title: "Old",
     description: null,
     dueDate: new Date("2026-04-01T00:00:00.000Z"),
+    reminderMinutes: null,
   };
 
   beforeEach(() => {
@@ -829,6 +832,7 @@ describe("paused members", () => {
       title: "Card",
       description: null,
       dueDate: null,
+      reminderMinutes: null,
       listId: 7,
       archivedAt: null,
       deletedAt: null,
@@ -883,6 +887,7 @@ describe("paused members", () => {
       title: "Card",
       description: null,
       dueDate: null,
+      reminderMinutes: null,
       labels: [],
       members: [{ publicId: "activeMember1" }, { publicId: pausedId }],
       checklists: [],

@@ -108,7 +108,13 @@ export const create = async (
 export const update = async (
   db: dbClient,
   userId: string,
-  updates: { image?: string; name?: string; stripeCustomerId?: string },
+  updates: {
+    image?: string;
+    name?: string;
+    stripeCustomerId?: string;
+    pushNotifications?: boolean;
+    emailNotifications?: boolean;
+  },
 ) => {
   const [result] = await db
     .update(users)
@@ -116,6 +122,8 @@ export const update = async (
       name: updates.name,
       image: updates.image,
       stripeCustomerId: updates.stripeCustomerId,
+      pushNotifications: updates.pushNotifications,
+      emailNotifications: updates.emailNotifications,
     })
     .where(eq(users.id, userId))
     .returning({
@@ -125,4 +133,11 @@ export const update = async (
     });
 
   return result;
+};
+
+export const getNotificationPreferences = (db: dbClient, userId: string) => {
+  return db.query.users.findFirst({
+    columns: { pushNotifications: true, emailNotifications: true },
+    where: eq(users.id, userId),
+  });
 };

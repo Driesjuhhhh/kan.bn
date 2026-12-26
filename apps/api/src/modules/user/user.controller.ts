@@ -1,5 +1,5 @@
 import type { Request } from "express";
-import { Body, Get, Patch, Post, Req } from "@nestjs/common";
+import { Body, Delete, Get, Patch, Post, Req } from "@nestjs/common";
 import { ApiExtension, ApiOperation } from "@nestjs/swagger";
 import { ZodResponse } from "nestjs-zod";
 
@@ -14,7 +14,11 @@ import {
 } from "../../common/raw-upload.util.js";
 import { headersFromRaw } from "../../common/session.util.js";
 import {
+  DeletePushSubscriptionDto,
+  NotificationSettingsDto,
+  PushSubscriptionDto,
   SetPasswordDto,
+  UpdateNotificationSettingsDto,
   UpdateUserDto,
   UserResponseDto,
 } from "./dto/user.dto.js";
@@ -48,6 +52,69 @@ export class UserController {
       userId: user.id,
       name: input.name,
       image: input.image,
+    });
+  }
+
+  @ApiExtension("x-internal", true)
+  @Get("me/notifications")
+  @ApiOperation({
+    operationId: "getNotificationSettings",
+    summary: "Get the current user's notification settings",
+  })
+  @ZodResponse({ status: 200, type: NotificationSettingsDto })
+  async getNotificationSettings(@CurrentUser() user: User) {
+    return this.userService.getNotificationSettings({ userId: user.id });
+  }
+
+  @ApiExtension("x-internal", true)
+  @Patch("me/notifications")
+  @ApiOperation({
+    operationId: "updateNotificationSettings",
+    summary: "Update the current user's notification settings",
+  })
+  @ZodResponse({ status: 200, type: NotificationSettingsDto })
+  async updateNotificationSettings(
+    @CurrentUser() user: User,
+    @Body() input: UpdateNotificationSettingsDto,
+  ) {
+    return this.userService.updateNotificationSettings({
+      userId: user.id,
+      push: input.push,
+      email: input.email,
+    });
+  }
+
+  @ApiExtension("x-internal", true)
+  @Post("me/push-subscriptions")
+  @ApiOperation({
+    operationId: "createPushSubscription",
+    summary: "Register this browser for push notifications",
+  })
+  @NoContent()
+  async createPushSubscription(
+    @CurrentUser() user: User,
+    @Body() input: PushSubscriptionDto,
+  ): Promise<void> {
+    await this.userService.createPushSubscription({
+      userId: user.id,
+      ...input,
+    });
+  }
+
+  @ApiExtension("x-internal", true)
+  @Delete("me/push-subscriptions")
+  @ApiOperation({
+    operationId: "deletePushSubscription",
+    summary: "Unregister a browser from push notifications",
+  })
+  @NoContent()
+  async deletePushSubscription(
+    @CurrentUser() user: User,
+    @Body() input: DeletePushSubscriptionDto,
+  ): Promise<void> {
+    await this.userService.deletePushSubscription({
+      userId: user.id,
+      endpoint: input.endpoint,
     });
   }
 

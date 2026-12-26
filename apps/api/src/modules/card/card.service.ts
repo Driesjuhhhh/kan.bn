@@ -90,6 +90,7 @@ export class CardService {
     memberPublicIds: string[];
     position: "start" | "end";
     dueDate?: Date | null;
+    reminderMinutes?: number | null;
     userId: string;
     userName: string;
   }) {
@@ -182,6 +183,7 @@ export class CardService {
       workspaceId: list.workspaceId,
       position: input.position,
       dueDate: input.dueDate ?? null,
+      reminderMinutes: input.reminderMinutes,
     });
 
     const newCardId = newCard.id;
@@ -845,6 +847,7 @@ export class CardService {
     beforeCardPublicId?: string;
     listPublicId?: string;
     dueDate?: Date | null;
+    reminderMinutes?: number | null;
     userId: string;
     userName: string;
   }) {
@@ -942,7 +945,8 @@ export class CardService {
     if (
       input.title ||
       normalizedDescription !== undefined ||
-      input.dueDate !== undefined
+      input.dueDate !== undefined ||
+      input.reminderMinutes !== undefined
     ) {
       result = await cardRepo.update(
         db,
@@ -952,6 +956,9 @@ export class CardService {
             description: normalizedDescription,
           }),
           ...(input.dueDate !== undefined && { dueDate: input.dueDate }),
+          ...(input.reminderMinutes !== undefined && {
+            reminderMinutes: input.reminderMinutes,
+          }),
         },
         { cardPublicId: input.cardPublicId },
       );
@@ -1406,6 +1413,7 @@ export class CardService {
       workspaceId: targetList.workspaceId,
       position: slot ?? "end",
       dueDate: sourceCard.dueDate ?? null,
+      reminderMinutes: sourceCard.reminderMinutes,
     });
 
     if (input.copyLabels && sourceLabelRecords.length) {

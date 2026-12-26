@@ -1,6 +1,8 @@
 import { createZodDto } from "nestjs-zod";
 import { z } from "zod";
 
+import { WebhookUrlSchema } from "../../webhook/dto/webhook.dto.js";
+
 export const UserResponseSchema = z.object({
   id: z.string(),
   email: z.string(),
@@ -29,3 +31,46 @@ export class SetPasswordDto extends createZodDto(SetPasswordSchema) {}
 export const SuccessResponseSchema = z.object({ success: z.boolean() });
 
 export class SuccessResponseDto extends createZodDto(SuccessResponseSchema) {}
+
+export const NotificationSettingsSchema = z.object({
+  push: z.boolean(),
+  email: z.boolean(),
+  emailAvailable: z
+    .boolean()
+    .describe("Whether this instance can send e-mail."),
+  vapidPublicKey: z
+    .string()
+    .nullable()
+    .describe("Key to subscribe to web push. Null if push isn't configured."),
+});
+
+export class NotificationSettingsDto extends createZodDto(
+  NotificationSettingsSchema,
+) {}
+
+export const UpdateNotificationSettingsSchema = z.object({
+  push: z.boolean().optional().describe("Send reminders as push messages."),
+  email: z.boolean().optional().describe("Send reminders by e-mail."),
+});
+
+export class UpdateNotificationSettingsDto extends createZodDto(
+  UpdateNotificationSettingsSchema,
+) {}
+
+export const PushSubscriptionSchema = z.object({
+  endpoint: WebhookUrlSchema,
+  keys: z.object({
+    p256dh: z.string().min(1).max(512),
+    auth: z.string().min(1).max(512),
+  }),
+});
+
+export class PushSubscriptionDto extends createZodDto(PushSubscriptionSchema) {}
+
+export const DeletePushSubscriptionSchema = z.object({
+  endpoint: z.string().max(2048),
+});
+
+export class DeletePushSubscriptionDto extends createZodDto(
+  DeletePushSubscriptionSchema,
+) {}
