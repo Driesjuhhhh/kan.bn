@@ -54,8 +54,8 @@ export function DueDateFields({
       />
       {dueDate && (
         <div className="space-y-2 px-4 pb-4 text-xs text-light-900 dark:text-dark-900">
-          <label className="flex items-center gap-2">
-            <span className="w-16 shrink-0">{t`Time`}</span>
+          <label className="block space-y-1">
+            <span>{t`Time`}</span>
             {/* Uncontrolled: a half-typed time must not be overwritten. */}
             <input
               key={format(dueDate, "yyyy-MM-dd")}
@@ -67,8 +67,8 @@ export function DueDateFields({
               className={fieldClasses}
             />
           </label>
-          <label className="flex items-center gap-2">
-            <span className="w-16 shrink-0">{t`Reminder`}</span>
+          <label className="block space-y-1">
+            <span>{t`Reminder`}</span>
             <select
               value={reminderMinutes ?? ""}
               onChange={(e) =>
