@@ -96,14 +96,21 @@ export function useCardQuickActions(queryParams: BoardQueryParams) {
     ),
   });
 
+  type DueDateInput = CardInput & {
+    dueDate: Date | null;
+    reminderMinutes?: number | null;
+  };
   const setDueDate = useMutation({
-    mutationFn: (input: CardInput & { dueDate: Date | null }) =>
-      updateCardFromInput(input),
-    ...options<CardInput & { dueDate: Date | null }>(
-      (board, { cardPublicId, dueDate }) =>
+    mutationFn: (input: DueDateInput) => updateCardFromInput(input),
+    ...options<DueDateInput>(
+      (board, { cardPublicId, dueDate, reminderMinutes }) =>
         updateCardOnBoard(board, cardPublicId, (card) => ({
           ...card,
           dueDate: dueDate?.toISOString() ?? null,
+          reminderMinutes:
+            reminderMinutes !== undefined
+              ? reminderMinutes
+              : card.reminderMinutes,
         })),
     ),
   });

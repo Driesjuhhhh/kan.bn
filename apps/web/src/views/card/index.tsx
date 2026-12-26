@@ -148,6 +148,7 @@ export function CardRightPanel({ isTemplate }: { isTemplate?: boolean }) {
         <DueDateSelector
           cardPublicId={cardId ?? ""}
           dueDate={card?.dueDate}
+          reminderMinutes={card?.reminderMinutes}
           isLoading={!card}
           disabled={!canEdit}
         />

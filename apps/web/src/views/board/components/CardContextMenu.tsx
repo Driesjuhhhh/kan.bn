@@ -36,6 +36,7 @@ import { useLocalisation } from "~/hooks/useLocalisation";
 import { usePermissions } from "~/hooks/usePermissions";
 import { useModal } from "~/providers/modal";
 import { usePopup } from "~/providers/popup";
+import { keepTime } from "~/utils/dueDate";
 import { isPlaceholderPublicId } from "~/utils/helpers";
 import { getCardMemberOptions } from "~/views/card/components/memberOptions";
 import { findCardInList } from "../boardUpdates";
@@ -306,7 +307,7 @@ export function CardContextMenu({
                       onSelect={() =>
                         actions.setDueDate.mutate({
                           cardPublicId,
-                          dueDate: date,
+                          dueDate: keepTime(date, card.dueDate),
                         })
                       }
                     >

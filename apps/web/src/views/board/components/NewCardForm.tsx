@@ -1,7 +1,6 @@
 import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
 import { useMutation } from "@tanstack/react-query";
-import { format } from "date-fns";
 import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { HiOutlinePaperClip } from "react-icons/hi";
@@ -19,7 +18,7 @@ import type { CreateCardInput } from "~/utils/cardMutations";
 import Avatar from "~/components/Avatar";
 import Button from "~/components/Button";
 import CheckboxDropdown from "~/components/CheckboxDropdown";
-import DateSelector from "~/components/DateSelector";
+import { DueDateFields } from "~/components/DueDateFields";
 import Editor from "~/components/Editor";
 import Input from "~/components/Input";
 import LabelIcon from "~/components/LabelIcon";
@@ -31,6 +30,7 @@ import { useWorkspace } from "~/providers/workspace";
 import { getApiFieldError } from "~/utils/apiError";
 import { useBoardCache } from "~/utils/boardCache";
 import { createCardFromInput } from "~/utils/cardMutations";
+import { formatDueDate } from "~/utils/dueDate";
 import { formatMemberDisplayName, getAvatarUrl } from "~/utils/helpers";
 import { uploadFile } from "~/utils/uploadFile";
 
@@ -79,6 +79,7 @@ export function NewCardForm({
       isCreateAnotherEnabled: false,
       position: "start",
       dueDate: initialDueDate,
+      reminderMinutes: null,
     },
     resetOnClose: true,
   });
@@ -95,6 +96,7 @@ export function NewCardForm({
   const title = watch("title");
   const description = watch("description");
   const dueDate = watch("dueDate");
+  const reminderMinutes = watch("reminderMinutes") ?? null;
   const [isDateSelectorOpen, setIsDateSelectorOpen] = useState(false);
 
   // Files queued for upload after the card is created. Kept outside of
@@ -160,7 +162,7 @@ export function NewCardForm({
               listId: 2,
               description: "",
               dueDate: args.dueDate?.toISOString() ?? null,
-              reminderMinutes: null,
+              reminderMinutes: args.reminderMinutes ?? null,
               cardNumber: null,
               comments: [],
               checklists: [],
@@ -217,6 +219,7 @@ export function NewCardForm({
           isCreateAnotherEnabled,
           position,
           dueDate: null,
+          reminderMinutes: null,
         };
         reset(newFormState);
         saveFormState(newFormState);
@@ -313,6 +316,7 @@ export function NewCardForm({
         memberPublicIds: data.memberPublicIds,
         position: data.position,
         dueDate: data.dueDate ?? null,
+        reminderMinutes: data.dueDate ? data.reminderMinutes : null,
       });
     } catch {
       // onError already surfaced the failure; keep the files queued for retry.
@@ -568,7 +572,7 @@ export function NewCardForm({
               className="flex h-full w-full items-center rounded-md px-2 py-1 text-left text-xs text-light-900 ring-1 ring-light-500 ring-inset hover:bg-light-200 hover:text-light-1000 dark:text-dark-950 dark:ring-dark-600 dark:hover:bg-dark-300"
             >
               {dueDate ? (
-                <span>{format(dueDate, "MMM d, yyyy")}</span>
+                <span>{formatDueDate(dueDate, "MMM d, yyyy")}</span>
               ) : (
                 <>{t`Due date`}</>
               )}
@@ -588,13 +592,14 @@ export function NewCardForm({
                     e.stopPropagation();
                   }}
                 >
-                  <DateSelector
-                    selectedDate={dueDate ?? undefined}
-                    onDateSelect={(date) => {
-                      setValue("dueDate", date ?? null);
-                      setIsDateSelectorOpen(false);
-                    }}
+                  <DueDateFields
+                    dueDate={dueDate ? new Date(dueDate) : null}
+                    reminderMinutes={reminderMinutes}
                     weekStartsOn={workspace.weekStartDay}
+                    onChange={(date, reminder) => {
+                      setValue("dueDate", date);
+                      setValue("reminderMinutes", reminder);
+                    }}
                   />
                 </div>
               </>

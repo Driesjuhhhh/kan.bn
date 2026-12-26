@@ -92,7 +92,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        354
+        355
       ]
     ],
     "translation": "{0} | {1}"
@@ -124,7 +124,7 @@
     "origin": [
       [
         "src/views/board/components/CalendarView.tsx",
-        476
+        489
       ]
     ],
     "translation": ""
@@ -172,7 +172,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        555
+        560
       ]
     ],
     "translation": "{0} etiketter"
@@ -188,7 +188,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        869
+        874
       ]
     ],
     "translation": "{0} blev ikke fundet"
@@ -257,6 +257,22 @@
     ],
     "translation": "{projectCount, plural, one {Importér projekt (1)} other {Importér projekter ({projectCount})}}"
   },
+  "WhenRf": {
+    "message": "{reminderMinutes} minutes before",
+    "placeholders": {
+      "reminderMinutes": [
+        "reminderMinutes"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/components/DueDateFields.tsx",
+        39
+      ]
+    ],
+    "translation": ""
+  },
   "9lFfqv": {
     "message": "/month",
     "placeholders": {},
@@ -281,7 +297,7 @@
     "origin": [
       [
         "src/views/board/components/CalendarView.tsx",
-        411
+        424
       ]
     ],
     "translation": ""
@@ -330,6 +346,30 @@
     ],
     "translation": "$8/måned"
   },
+  "1t5Pn5": {
+    "message": "1 day before",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/DueDateFields.tsx",
+        28
+      ]
+    ],
+    "translation": ""
+  },
+  "l3g2XN": {
+    "message": "1 hour before",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/DueDateFields.tsx",
+        26
+      ]
+    ],
+    "translation": ""
+  },
   "zMlxCA": {
     "message": "1 user",
     "placeholders": {},
@@ -345,6 +385,30 @@
       ]
     ],
     "translation": "1 bruger"
+  },
+  "ubHkCa": {
+    "message": "1 week before",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/DueDateFields.tsx",
+        30
+      ]
+    ],
+    "translation": ""
+  },
+  "oRN1Zq": {
+    "message": "10 minutes before",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/DueDateFields.tsx",
+        24
+      ]
+    ],
+    "translation": ""
   },
   "o8adVG": {
     "message": "10mb file uploads",
@@ -395,7 +459,7 @@
     "origin": [
       [
         "src/views/board/components/CalendarView.tsx",
-        568
+        586
       ]
     ],
     "translation": ""
@@ -420,6 +484,42 @@
     ],
     "translation": ""
   },
+  "Gij8ju": {
+    "message": "2 days before",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/DueDateFields.tsx",
+        29
+      ]
+    ],
+    "translation": ""
+  },
+  "yPmBS7": {
+    "message": "2 hours before",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/DueDateFields.tsx",
+        27
+      ]
+    ],
+    "translation": ""
+  },
+  "gVAI3V": {
+    "message": "30 minutes before",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/DueDateFields.tsx",
+        25
+      ]
+    ],
+    "translation": ""
+  },
   "4obmDr": {
     "message": "404 - Page Not Found | kan.bn",
     "placeholders": {},
@@ -431,6 +531,18 @@
       ]
     ],
     "translation": "404 - Siden blev ikke fundet | kan.bn"
+  },
+  "cauGGg": {
+    "message": "5 minutes before",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/DueDateFields.tsx",
+        23
+      ]
+    ],
+    "translation": ""
   },
   "_rn4RE": {
     "message": "A powerful, flexible kanban app that helps you organise work, track progress, and deliver results—all in one place.",
@@ -558,7 +670,7 @@
     "origin": [
       [
         "src/views/card/index.tsx",
-        538
+        539
       ],
       [
         "src/views/public/board/CardModal.tsx",
@@ -647,7 +759,7 @@
     "origin": [
       [
         "src/views/board/components/CalendarView.tsx",
-        507
+        520
       ],
       [
         "src/views/board/components/List.tsx",
@@ -852,7 +964,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        101
+        102
       ]
     ],
     "translation": "tilføjede {0} etiketter: <0>{labelList}</0>"
@@ -876,7 +988,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        131
+        132
       ]
     ],
     "translation": "tilføjede en tjekliste"
@@ -888,7 +1000,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        134
+        135
       ]
     ],
     "translation": "tilføjede et punkt på tjeklisten"
@@ -900,7 +1012,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        127
+        128
       ]
     ],
     "translation": "tilføjede en etiket til kortet"
@@ -912,7 +1024,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        129
+        130
       ]
     ],
     "translation": "tilføjede et medlem til kortet"
@@ -924,7 +1036,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        139
+        140
       ]
     ],
     "translation": "tilføjede en vedhæftet fil"
@@ -940,7 +1052,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        279
+        280
       ]
     ],
     "translation": "tilføjede en vedhæftet fil <0>{0}</0>"
@@ -956,7 +1068,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        209
+        210
       ]
     ],
     "translation": "tilføjede tjeklisten <0>{0}</0>"
@@ -972,7 +1084,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        233
+        234
       ]
     ],
     "translation": "tilføjede tjeklistepunktet <0>{0}</0>"
@@ -988,7 +1100,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        193
+        194
       ]
     ],
     "translation": "tilføjede etiketten <0>{0}</0>"
@@ -1456,7 +1568,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        436
+        437
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -1532,7 +1644,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        144
+        145
       ]
     ],
     "translation": ""
@@ -1700,7 +1812,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        173
+        174
       ]
     ],
     "translation": "tildelte <0>{0}</0> til kortet"
@@ -1717,6 +1829,18 @@
     ],
     "translation": "Ansvarlige"
   },
+  "1IVA51": {
+    "message": "At due time",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/DueDateFields.tsx",
+        22
+      ]
+    ],
+    "translation": ""
+  },
   "N7m8E-": {
     "message": "Attach files",
     "placeholders": {},
@@ -1724,11 +1848,11 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        618
+        624
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        619
+        625
       ]
     ],
     "translation": ""
@@ -1983,7 +2107,7 @@
       ],
       [
         "src/views/board/index.tsx",
-        841
+        846
       ],
       [
         "src/views/board/members/index.tsx",
@@ -1991,7 +2115,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        354
+        355
       ],
       [
         "src/views/public/board/index.tsx",
@@ -2100,7 +2224,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        859
+        864
       ]
     ],
     "translation": ""
@@ -2857,7 +2981,7 @@
     "origin": [
       [
         "src/views/board/components/CalendarView.tsx",
-        569
+        587
       ]
     ],
     "translation": ""
@@ -2885,7 +3009,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        354
+        355
       ]
     ],
     "translation": "Kort"
@@ -2909,7 +3033,7 @@
     "origin": [
       [
         "src/views/board/useCardQuickActions.ts",
-        141
+        148
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -2925,7 +3049,7 @@
     "origin": [
       [
         "src/views/board/useCardQuickActions.ts",
-        142
+        149
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -2953,7 +3077,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        957
+        962
       ]
     ],
     "translation": ""
@@ -2965,11 +3089,11 @@
     "origin": [
       [
         "src/views/card/index.tsx",
-        417
+        418
       ],
       [
         "src/views/card/index.tsx",
-        479
+        480
       ]
     ],
     "translation": "Kortet blev ikke fundet"
@@ -3001,7 +3125,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        412
+        417
       ]
     ],
     "translation": "Korttitel"
@@ -3025,7 +3149,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        388
+        389
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -3069,11 +3193,11 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        65
+        67
       ],
       [
         "src/views/settings/AccountSettings.tsx",
-        77
+        79
       ],
       [
         "src/views/settings/components/ChangePasswordConfirmation.tsx",
@@ -3093,7 +3217,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        57
+        58
       ]
     ],
     "translation": "Skift appens skriftstørrelse."
@@ -3105,7 +3229,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        50
+        51
       ]
     ],
     "translation": "Skift dine sprogindstillinger."
@@ -3121,11 +3245,11 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        304
+        305
       ],
       [
         "src/views/card/components/ActivityList.tsx",
-        318
+        319
       ]
     ],
     "translation": "ændrede forfaldsdatoen til <0>{formattedDate}</0>"
@@ -3137,7 +3261,7 @@
     "origin": [
       [
         "src/components/UserMenu.tsx",
-        186
+        194
       ]
     ],
     "translation": ""
@@ -3314,7 +3438,7 @@
     "origin": [
       [
         "src/components/Dashboard.tsx",
-        269
+        272
       ],
       [
         "src/components/WhatsNew.tsx",
@@ -3322,7 +3446,7 @@
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        423
+        428
       ],
       [
         "src/views/boards/components/BoardLabels.tsx",
@@ -3330,7 +3454,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        408
+        409
       ],
       [
         "src/views/members/components/EditMemberPermissionsModal.tsx",
@@ -3484,7 +3608,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        136
+        137
       ]
     ],
     "translation": "fuldførte et punkt på tjeklisten"
@@ -3500,7 +3624,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        250
+        251
       ]
     ],
     "translation": "fuldførte tjeklistepunktet <0>{0}</0>"
@@ -3822,7 +3946,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        395
+        396
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -3902,7 +4026,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        412
+        413
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -3950,7 +4074,7 @@
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        650
+        656
       ],
       [
         "src/views/board/components/NewListForm.tsx",
@@ -3978,7 +4102,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        661
+        667
       ]
     ],
     "translation": "Opret kort"
@@ -4090,11 +4214,11 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        265
+        266
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        517
+        522
       ],
       [
         "src/views/card/components/LabelSelector.tsx",
@@ -4114,7 +4238,7 @@
       ],
       [
         "src/views/board/index.tsx",
-        1023
+        1028
       ]
     ],
     "translation": "Opret ny liste"
@@ -4178,7 +4302,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        123
+        124
       ]
     ],
     "translation": "oprettede kortet"
@@ -4395,7 +4519,7 @@
     "origin": [
       [
         "src/components/UserMenu.tsx",
-        74
+        82
       ],
       [
         "src/views/home/components/Footer.tsx",
@@ -4492,11 +4616,11 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        84
+        86
       ],
       [
         "src/views/settings/AccountSettings.tsx",
-        92
+        94
       ],
       [
         "src/views/settings/components/DeleteAccountConfirmation.tsx",
@@ -4528,7 +4652,7 @@
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
-        445
+        446
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -4624,7 +4748,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        133
+        134
       ]
     ],
     "translation": "slettede en tjekliste"
@@ -4636,7 +4760,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        138
+        139
       ]
     ],
     "translation": "slettede et punkt på tjeklisten"
@@ -4652,7 +4776,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        225
+        226
       ]
     ],
     "translation": "slettede tjeklisten <0>{0}</0>"
@@ -4668,7 +4792,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        268
+        269
       ]
     ],
     "translation": "slettede tjeklistepunktet <0>{0}</0>"
@@ -4764,7 +4888,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        37
+        38
       ],
       [
         "src/views/settings/components/UpdateDisplayNameForm.tsx",
@@ -4852,7 +4976,7 @@
     "origin": [
       [
         "src/components/UserMenu.tsx",
-        197
+        205
       ],
       [
         "src/views/boards/components/TemplateBoards.tsx",
@@ -4940,7 +5064,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        296
+        297
       ],
       [
         "src/views/board/components/Filters.tsx",
@@ -4948,7 +5072,7 @@
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        572
+        577
       ],
       [
         "src/views/card/index.tsx",
@@ -5025,7 +5149,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        427
+        428
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -5210,10 +5334,22 @@
       ],
       [
         "src/views/settings/AccountSettings.tsx",
-        40
+        41
       ]
     ],
     "translation": "E-mail"
+  },
+  "-o71sx": {
+    "message": "Email isn't configured on this server.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/NotificationSettings.tsx",
+        59
+      ]
+    ],
+    "translation": ""
   },
   "aW3TOw": {
     "message": "Email notifications",
@@ -5223,6 +5359,14 @@
       [
         "src/views/pricing/components/FeatureComparisonTable.tsx",
         247
+      ],
+      [
+        "src/views/settings/components/NotificationSettings.tsx",
+        56
+      ],
+      [
+        "src/views/settings/components/NotificationSettings.tsx",
+        64
       ]
     ],
     "translation": "E-mailnotifikationer"
@@ -5254,6 +5398,18 @@
       ]
     ],
     "translation": "E-mailsynlighed"
+  },
+  "PaQ3df": {
+    "message": "Enable",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/PushPrompt.tsx",
+        81
+      ]
+    ],
+    "translation": ""
   },
   "bFREhu": {
     "message": "End of list",
@@ -5958,7 +6114,7 @@
       ],
       [
         "src/components/UserMenu.tsx",
-        205
+        213
       ]
     ],
     "translation": "Feedback"
@@ -6055,7 +6211,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        56
+        57
       ]
     ],
     "translation": "Skriftstørrelse"
@@ -6238,6 +6394,18 @@
     ],
     "translation": "Generelt"
   },
+  "vaILeb": {
+    "message": "Get due date reminders on this device.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/PushPrompt.tsx",
+        62
+      ]
+    ],
+    "translation": ""
+  },
   "ZDIydz": {
     "message": "Get started",
     "placeholders": {},
@@ -6302,7 +6470,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1005
+        1010
       ]
     ],
     "translation": "Kom i gang ved at oprette en ny liste"
@@ -6809,7 +6977,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        404
+        405
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -7386,7 +7554,7 @@
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
-        239
+        240
       ],
       [
         "src/views/board/components/Filters.tsx",
@@ -7394,7 +7562,7 @@
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        521
+        526
       ],
       [
         "src/views/boards/components/BoardLabels.tsx",
@@ -7446,7 +7614,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        49
+        50
       ]
     ],
     "translation": "Sprog"
@@ -7582,7 +7750,7 @@
     "origin": [
       [
         "src/components/UserMenu.tsx",
-        75
+        83
       ],
       [
         "src/views/home/components/Footer.tsx",
@@ -7614,7 +7782,7 @@
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
-        387
+        388
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -7714,7 +7882,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        662
+        663
       ]
     ],
     "translation": "Indlæs flere aktiviteter"
@@ -7738,7 +7906,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        662
+        663
       ]
     ],
     "translation": "Indlæser..."
@@ -7762,7 +7930,7 @@
     "origin": [
       [
         "src/components/UserMenu.tsx",
-        211
+        219
       ]
     ],
     "translation": "Log ud"
@@ -7852,7 +8020,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        137
+        138
       ]
     ],
     "translation": "markerede et punkt på tjeklisten som ikke fuldført"
@@ -7868,7 +8036,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        259
+        260
       ]
     ],
     "translation": "markerede tjeklistepunktet <0>{0}</0> som ikke fuldført"
@@ -7956,11 +8124,11 @@
       ],
       [
         "src/views/card/components/ActivityList.tsx",
-        54
+        55
       ],
       [
         "src/views/card/components/ActivityList.tsx",
-        87
+        88
       ],
       [
         "src/views/members/index.tsx",
@@ -8012,7 +8180,7 @@
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
-        272
+        273
       ],
       [
         "src/views/board/components/Filters.tsx",
@@ -8020,7 +8188,7 @@
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        479
+        484
       ],
       [
         "src/views/card/components/MemberSelector.tsx",
@@ -8140,7 +8308,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        344
+        345
       ]
     ],
     "translation": ""
@@ -8209,7 +8377,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        161
+        162
       ]
     ],
     "translation": "flyttede kortet fra <0>{0}</0> til <1>{1}</1>"
@@ -8221,7 +8389,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        126
+        127
       ]
     ],
     "translation": "flyttede kortet til en anden liste"
@@ -8297,7 +8465,7 @@
     "origin": [
       [
         "src/views/board/components/CalendarView.tsx",
-        558
+        576
       ]
     ],
     "translation": ""
@@ -8353,7 +8521,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        407
+        412
       ]
     ],
     "translation": "Nyt kort"
@@ -8417,7 +8585,7 @@
       ],
       [
         "src/views/board/index.tsx",
-        925
+        930
       ]
     ],
     "translation": "Ny liste"
@@ -8525,7 +8693,7 @@
     "origin": [
       [
         "src/views/board/components/CalendarView.tsx",
-        327
+        340
       ]
     ],
     "translation": ""
@@ -8549,7 +8717,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        190
+        191
       ]
     ],
     "translation": ""
@@ -8637,7 +8805,7 @@
     "origin": [
       [
         "src/views/board/components/CalendarView.tsx",
-        513
+        526
       ]
     ],
     "translation": ""
@@ -8723,7 +8891,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1001
+        1006
       ]
     ],
     "translation": "Ingen lister"
@@ -8735,7 +8903,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1006
+        1011
       ]
     ],
     "translation": "Der er endnu ikke oprettet nogen lister"
@@ -8804,6 +8972,42 @@
     ],
     "translation": "Ingen webhooks konfigureret. Tilføj en webhook for at modtage notifikationer."
   },
+  "EdQY6l": {
+    "message": "None",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/DueDateFields.tsx",
+        82
+      ]
+    ],
+    "translation": ""
+  },
+  "PBxg_E": {
+    "message": "Not now",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/PushPrompt.tsx",
+        66
+      ]
+    ],
+    "translation": ""
+  },
+  "CO-tCJ": {
+    "message": "Notifications are blocked. Allow them for this site in your browser settings.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/NotificationSettings.tsx",
+        36
+      ]
+    ],
+    "translation": ""
+  },
   "9h7RDh": {
     "message": "Offer",
     "placeholders": {},
@@ -8871,7 +9075,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        85
+        87
       ]
     ],
     "translation": "Når du sletter din konto, kan du ikke gå tilbage. Denne handling kan ikke fortrydes."
@@ -8919,7 +9123,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        231
+        232
       ]
     ],
     "translation": ""
@@ -9106,7 +9310,7 @@
     "origin": [
       [
         "src/components/Dashboard.tsx",
-        259
+        262
       ]
     ],
     "translation": "Adgangskode allerede indstillet"
@@ -9358,7 +9562,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        323
+        324
       ]
     ],
     "translation": ""
@@ -9553,6 +9757,10 @@
         116
       ],
       [
+        "src/components/PushPrompt.tsx",
+        75
+      ],
+      [
         "src/components/WorkspaceMenu.tsx",
         49
       ],
@@ -9566,7 +9774,7 @@
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        201
+        204
       ],
       [
         "src/views/board/components/NewListForm.tsx",
@@ -9618,7 +9826,7 @@
       ],
       [
         "src/views/card/components/ActivityList.tsx",
-        488
+        489
       ],
       [
         "src/views/card/components/AttachmentThumbnails.tsx",
@@ -9658,7 +9866,7 @@
       ],
       [
         "src/views/card/components/DueDateSelector.tsx",
-        79
+        87
       ],
       [
         "src/views/card/components/LabelSelector.tsx",
@@ -9686,11 +9894,11 @@
       ],
       [
         "src/views/card/index.tsx",
-        238
+        239
       ],
       [
         "src/views/card/index.tsx",
-        252
+        253
       ],
       [
         "src/views/members/components/DeleteMemberConfirmation.tsx",
@@ -9735,6 +9943,10 @@
       [
         "src/views/settings/components/DeleteWorkspaceConfirmation.tsx",
         54
+      ],
+      [
+        "src/views/settings/components/NotificationSettings.tsx",
+        23
       ],
       [
         "src/views/settings/components/UpdateDisplayNameForm.tsx",
@@ -9786,7 +9998,7 @@
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
-        179
+        180
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -9831,7 +10043,7 @@
     "origin": [
       [
         "src/views/board/components/CalendarView.tsx",
-        310
+        323
       ]
     ],
     "translation": ""
@@ -9968,7 +10180,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        34
+        35
       ]
     ],
     "translation": "Profilbillede"
@@ -10008,6 +10220,38 @@
       ]
     ],
     "translation": "Publicering"
+  },
+  "SZJG6-": {
+    "message": "Push notifications",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/PushPrompt.tsx",
+        58
+      ],
+      [
+        "src/views/settings/components/NotificationSettings.tsx",
+        41
+      ],
+      [
+        "src/views/settings/components/NotificationSettings.tsx",
+        43
+      ]
+    ],
+    "translation": ""
+  },
+  "ASvv72": {
+    "message": "Push notifications aren't configured on this server.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/NotificationSettings.tsx",
+        34
+      ]
+    ],
+    "translation": ""
   },
   "bfgr_e": {
     "message": "Question",
@@ -10058,6 +10302,30 @@
     ],
     "translation": ""
   },
+  "1zb9ne": {
+    "message": "Receive due date reminders by email.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/NotificationSettings.tsx",
+        60
+      ]
+    ],
+    "translation": ""
+  },
+  "kpM4Pv": {
+    "message": "Receive due date reminders on this device.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/NotificationSettings.tsx",
+        37
+      ]
+    ],
+    "translation": ""
+  },
   "6EWT6T": {
     "message": "Recruitment",
     "placeholders": {},
@@ -10094,6 +10362,18 @@
       [
         "src/views/auth/reset-password/index.tsx",
         83
+      ]
+    ],
+    "translation": ""
+  },
+  "_kpR4w": {
+    "message": "Reminder",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/DueDateFields.tsx",
+        71
       ]
     ],
     "translation": ""
@@ -10137,7 +10417,7 @@
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
-        337
+        338
       ]
     ],
     "translation": ""
@@ -10149,7 +10429,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        637
+        643
       ]
     ],
     "translation": ""
@@ -10204,7 +10484,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        115
+        116
       ]
     ],
     "translation": "fjernede {0} etiketter: <0>{labelList}</0>"
@@ -10216,7 +10496,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        128
+        129
       ]
     ],
     "translation": "fjernede en etiket fra kortet"
@@ -10228,7 +10508,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        130
+        131
       ]
     ],
     "translation": "fjernede et medlem fra kortet"
@@ -10240,7 +10520,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        140
+        141
       ]
     ],
     "translation": "fjernede en vedhæftet fil"
@@ -10256,7 +10536,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        289
+        290
       ]
     ],
     "translation": "fjernede en vedhæftet fil <0>{0}</0>"
@@ -10284,7 +10564,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        201
+        202
       ]
     ],
     "translation": "fjernede etiketten <0>{0}</0>"
@@ -10296,11 +10576,11 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        143
+        144
       ],
       [
         "src/views/card/components/ActivityList.tsx",
-        325
+        326
       ]
     ],
     "translation": "fjernede forfaldsdatoen"
@@ -10312,7 +10592,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        132
+        133
       ]
     ],
     "translation": "omdøbte en tjekliste"
@@ -10328,7 +10608,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        217
+        218
       ]
     ],
     "translation": "omdøbte tjeklisten <0>{0}</0>"
@@ -10344,7 +10624,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        241
+        242
       ]
     ],
     "translation": "omdøbte tjeklistepunktet til <0>{0}</0>"
@@ -10565,6 +10845,10 @@
         177
       ],
       [
+        "src/views/board/components/CardDueDateModal.tsx",
+        45
+      ],
+      [
         "src/views/card/components/Comment.tsx",
         210
       ],
@@ -10742,7 +11026,7 @@
     "origin": [
       [
         "src/views/board/components/CalendarView.tsx",
-        561
+        579
       ]
     ],
     "translation": ""
@@ -10898,7 +11182,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        170
+        171
       ]
     ],
     "translation": "tildelte sig selv til kortet"
@@ -11010,7 +11294,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        69
+        71
       ]
     ],
     "translation": "Indstil en adgangskode for at aktivere login med adgangskode."
@@ -11022,11 +11306,11 @@
     "origin": [
       [
         "src/views/board/components/CardDueDateModal.tsx",
-        20
+        28
       ],
       [
         "src/views/card/components/DueDateSelector.tsx",
-        133
+        138
       ]
     ],
     "translation": "Angiv forfaldsdato"
@@ -11038,11 +11322,11 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        65
+        67
       ],
       [
         "src/views/settings/AccountSettings.tsx",
-        77
+        79
       ],
       [
         "src/views/settings/components/ChangePasswordConfirmation.tsx",
@@ -11062,7 +11346,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        141
+        142
       ]
     ],
     "translation": "angav forfaldsdatoen"
@@ -11102,7 +11386,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        30
+        31
       ]
     ],
     "translation": "Indstillinger | Konto"
@@ -11186,7 +11470,7 @@
     "origin": [
       [
         "src/components/UserMenu.tsx",
-        167
+        175
       ]
     ],
     "translation": "Genveje"
@@ -11453,7 +11737,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        329
+        334
       ]
     ],
     "translation": ""
@@ -11715,7 +11999,7 @@
     "origin": [
       [
         "src/components/UserMenu.tsx",
-        178
+        186
       ],
       [
         "src/views/pricing/components/FeatureComparisonTable.tsx",
@@ -11744,7 +12028,7 @@
     "origin": [
       [
         "src/components/UserMenu.tsx",
-        73
+        81
       ],
       [
         "src/views/home/components/Footer.tsx",
@@ -11820,11 +12104,11 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        841
+        846
       ],
       [
         "src/views/board/index.tsx",
-        878
+        883
       ]
     ],
     "translation": "Skabelon"
@@ -12102,7 +12386,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        958
+        963
       ]
     ],
     "translation": ""
@@ -12121,7 +12405,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        330
+        335
       ]
     ],
     "translation": ""
@@ -12227,7 +12511,7 @@
     "origin": [
       [
         "src/components/UserMenu.tsx",
-        144
+        152
       ]
     ],
     "translation": "Tema"
@@ -12320,6 +12604,18 @@
     ],
     "translation": "Denne tavle-URL er allerede taget"
   },
+  "r-lUWS": {
+    "message": "This browser doesn't support push notifications. On iPhone and iPad, add Kan to your home screen and open it from there.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/NotificationSettings.tsx",
+        32
+      ]
+    ],
+    "translation": ""
+  },
   "qJ-Sdy": {
     "message": "This card is archived.",
     "placeholders": {},
@@ -12327,7 +12623,7 @@
     "origin": [
       [
         "src/views/card/index.tsx",
-        423
+        424
       ]
     ],
     "translation": ""
@@ -12487,7 +12783,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        405
+        406
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -12495,6 +12791,18 @@
       ]
     ],
     "translation": "Sags-ID kopieret til udklipsholderen"
+  },
+  "LhMjLm": {
+    "message": "Time",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/DueDateFields.tsx",
+        58
+      ]
+    ],
+    "translation": ""
   },
   "MHrjPM": {
     "message": "Title",
@@ -12507,7 +12815,7 @@
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        200
+        203
       ]
     ],
     "translation": "Titel"
@@ -12548,11 +12856,11 @@
     "origin": [
       [
         "src/views/board/components/CalendarView.tsx",
-        322
+        335
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
-        187
+        188
       ]
     ],
     "translation": ""
@@ -12588,7 +12896,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        188
+        189
       ]
     ],
     "translation": ""
@@ -12793,7 +13101,7 @@
     "origin": [
       [
         "src/views/card/index.tsx",
-        251
+        252
       ]
     ],
     "translation": "Kunne ikke tilføje etiket"
@@ -12829,7 +13137,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        407
+        408
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -12849,7 +13157,7 @@
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
-        390
+        391
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -12873,7 +13181,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        198
+        201
       ]
     ],
     "translation": "Kunne ikke oprette kort"
@@ -13037,7 +13345,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        487
+        488
       ]
     ],
     "translation": ""
@@ -13214,7 +13522,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        237
+        238
       ]
     ],
     "translation": "Kunne ikke opdatere kort"
@@ -13262,7 +13570,7 @@
     "origin": [
       [
         "src/views/card/components/DueDateSelector.tsx",
-        78
+        86
       ]
     ],
     "translation": "Kunne ikke opdatere forfaldsdato"
@@ -13306,6 +13614,22 @@
       ]
     ],
     "translation": "Kunne ikke opdatere medlemmer"
+  },
+  "Q0gyjs": {
+    "message": "Unable to update notification settings",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/PushPrompt.tsx",
+        74
+      ],
+      [
+        "src/views/settings/components/NotificationSettings.tsx",
+        22
+      ]
+    ],
+    "translation": ""
   },
   "GYv20o": {
     "message": "Unable to update permissions",
@@ -13358,7 +13682,7 @@
     "origin": [
       [
         "src/views/card/index.tsx",
-        431
+        432
       ]
     ],
     "translation": ""
@@ -13398,7 +13722,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        145
+        146
       ]
     ],
     "translation": ""
@@ -13414,7 +13738,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        184
+        185
       ]
     ],
     "translation": "fjernede tildelingen af <0>{0}</0> fra kortet"
@@ -13426,7 +13750,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        181
+        182
       ]
     ],
     "translation": "fjernede sin egen tildeling fra kortet"
@@ -13672,7 +13996,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        135
+        136
       ]
     ],
     "translation": "opdaterede et punkt på tjeklisten"
@@ -13684,7 +14008,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        125
+        126
       ]
     ],
     "translation": "opdaterede beskrivelsen"
@@ -13696,7 +14020,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        142
+        143
       ]
     ],
     "translation": "opdaterede forfaldsdatoen"
@@ -13708,7 +14032,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        124
+        125
       ]
     ],
     "translation": "opdaterede titlen"
@@ -13724,7 +14048,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        153
+        154
       ]
     ],
     "translation": "opdaterede titlen til <0>{0}</0>"
@@ -13736,7 +14060,7 @@
     "origin": [
       [
         "src/views/board/components/CalendarView.tsx",
-        564
+        582
       ],
       [
         "src/views/members/index.tsx",
@@ -14375,6 +14699,18 @@
     "translation": "Hvorfor lave et open source-alternativ til Trello?",
     "obsolete": true
   },
+  "oqjYPV": {
+    "message": "Without a time, the card is due at 00:00.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/DueDateFields.tsx",
+        91
+      ]
+    ],
+    "translation": ""
+  },
   "msdGrv": {
     "message": "Works with any MCP client",
     "placeholders": {},
@@ -14716,7 +15052,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        68
+        70
       ]
     ],
     "translation": "Du er ved at ændre din adgangskode."
@@ -14812,11 +15148,11 @@
       ],
       [
         "src/views/board/index.tsx",
-        912
+        917
       ],
       [
         "src/views/board/index.tsx",
-        1012
+        1017
       ],
       [
         "src/views/boards/components/BoardsList.tsx",
@@ -14940,7 +15276,7 @@
     "origin": [
       [
         "src/components/Dashboard.tsx",
-        261
+        264
       ]
     ],
     "translation": "Din konto har allerede en adgangskode. Du kan ændre den under dine kontoindstillinger."

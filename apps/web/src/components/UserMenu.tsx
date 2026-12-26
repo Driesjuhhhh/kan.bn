@@ -21,6 +21,7 @@ import { useIsMobile } from "~/hooks/useMediaQuery";
 import { useKeyboardShortcuts } from "~/providers/keyboard-shortcuts";
 import { useModal } from "~/providers/modal";
 import { getAvatarUrl } from "~/utils/helpers";
+import { getPushSubscription, isPushSupported } from "~/utils/push";
 
 interface UserMenuProps {
   imageUrl: string | undefined;
@@ -48,6 +49,13 @@ export default function UserMenu({
   const handleLogout = async () => {
     if (onCloseSideNav && isMobile) {
       onCloseSideNav();
+    }
+    // So the next person on this browser doesn't get this user's reminders;
+    // the server drops the dead endpoint on its next send.
+    if (isPushSupported()) {
+      await getPushSubscription()
+        .then((subscription) => subscription?.unsubscribe())
+        .catch(() => undefined);
     }
     await authClient.signOut();
     if (posthog.__loaded) posthog.reset();

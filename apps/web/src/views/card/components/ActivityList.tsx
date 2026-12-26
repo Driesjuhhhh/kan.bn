@@ -1,7 +1,7 @@
 import type { Locale as DateFnsLocale } from "date-fns";
 import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
-import { format, formatDistanceToNow, isSameYear } from "date-fns";
+import { formatDistanceToNow, isSameYear } from "date-fns";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   HiOutlineArrowLeft,
@@ -27,6 +27,7 @@ import Avatar from "~/components/Avatar";
 import { useLocalisation } from "~/hooks/useLocalisation";
 import { usePopup } from "~/providers/popup";
 import { useCardCache } from "~/utils/cardCache";
+import { formatDueDate } from "~/utils/dueDate";
 import { getAvatarUrl } from "~/utils/helpers";
 import Comment from "./Comment";
 
@@ -295,10 +296,10 @@ const getActivityText = ({
 
   if (type === "card.updated.dueDate.added" && toDueDate) {
     const showYear = !isSameYear(toDueDate, new Date());
-    const formattedDate = format(
+    const formattedDate = formatDueDate(
       toDueDate,
       showYear ? "do MMM yyyy" : "do MMM",
-      { locale: dateLocale },
+      dateLocale,
     );
     return (
       <Trans>
@@ -309,10 +310,10 @@ const getActivityText = ({
 
   if (type === "card.updated.dueDate.updated" && toDueDate) {
     const showYear = !isSameYear(toDueDate, new Date());
-    const formattedDate = format(
+    const formattedDate = formatDueDate(
       toDueDate,
       showYear ? "do MMM yyyy" : "do MMM",
-      { locale: dateLocale },
+      dateLocale,
     );
     return (
       <Trans>

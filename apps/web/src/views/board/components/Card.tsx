@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { format, isBefore, isSameYear, startOfDay } from "date-fns";
+import { isSameYear } from "date-fns";
 import { HiOutlinePaperClip } from "react-icons/hi";
 import {
   HiBars3BottomLeft,
@@ -13,6 +13,7 @@ import Badge from "~/components/Badge";
 import CircularProgress from "~/components/CircularProgress";
 import LabelIcon from "~/components/LabelIcon";
 import { useLocalisation } from "~/hooks/useLocalisation";
+import { formatDueDate, isOverdue } from "~/utils/dueDate";
 import { getAvatarUrl } from "~/utils/helpers";
 
 const Card = ({
@@ -62,7 +63,7 @@ const Card = ({
   const { dateLocale } = useLocalisation();
   const dueDate = dueDateIso ? new Date(dueDateIso) : null;
   const showYear = dueDate ? !isSameYear(dueDate, new Date()) : false;
-  const isOverdue = dueDate ? isBefore(dueDate, startOfDay(new Date())) : false;
+  const overdue = dueDate ? isOverdue(dueDate) : false;
   const cardSummary = summary ?? {
     hasDescription:
       (description?.replace(/<[^>]*>/g, "").trim().length ?? 0) > 0,
@@ -124,16 +125,18 @@ const Card = ({
                 <div
                   className={twMerge(
                     "flex items-center gap-1",
-                    isOverdue
+                    overdue
                       ? "text-red-600 dark:text-red-400"
                       : "text-light-800 dark:text-dark-800",
                   )}
                 >
                   <HiOutlineClock className="h-4 w-4" />
                   <span className="text-[11px]">
-                    {format(dueDate, showYear ? "do MMM yyyy" : "do MMM", {
-                      locale: dateLocale,
-                    })}
+                    {formatDueDate(
+                      dueDate,
+                      showYear ? "do MMM yyyy" : "do MMM",
+                      dateLocale,
+                    )}
                   </span>
                 </div>
               )}

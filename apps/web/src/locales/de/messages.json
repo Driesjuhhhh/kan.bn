@@ -92,7 +92,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        354
+        355
       ]
     ],
     "translation": "{0} | {1}"
@@ -124,7 +124,7 @@
     "origin": [
       [
         "src/views/board/components/CalendarView.tsx",
-        476
+        489
       ]
     ],
     "translation": "{0} fällige Karten"
@@ -172,7 +172,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        555
+        560
       ]
     ],
     "translation": "{0} Labels"
@@ -188,7 +188,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        869
+        874
       ]
     ],
     "translation": "{0} nicht gefunden"
@@ -257,6 +257,22 @@
     ],
     "translation": "{projectCount, plural, one {Projekt importieren (1)} other {Projekte importieren ({projectCount})}}"
   },
+  "WhenRf": {
+    "message": "{reminderMinutes} minutes before",
+    "placeholders": {
+      "reminderMinutes": [
+        "reminderMinutes"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/components/DueDateFields.tsx",
+        39
+      ]
+    ],
+    "translation": ""
+  },
   "9lFfqv": {
     "message": "/month",
     "placeholders": {},
@@ -281,7 +297,7 @@
     "origin": [
       [
         "src/views/board/components/CalendarView.tsx",
-        411
+        424
       ]
     ],
     "translation": "+ {overflowCount} weitere"
@@ -330,6 +346,30 @@
     ],
     "translation": "8 $/Monat"
   },
+  "1t5Pn5": {
+    "message": "1 day before",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/DueDateFields.tsx",
+        28
+      ]
+    ],
+    "translation": ""
+  },
+  "l3g2XN": {
+    "message": "1 hour before",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/DueDateFields.tsx",
+        26
+      ]
+    ],
+    "translation": ""
+  },
   "zMlxCA": {
     "message": "1 user",
     "placeholders": {},
@@ -345,6 +385,30 @@
       ]
     ],
     "translation": "1 Benutzer"
+  },
+  "ubHkCa": {
+    "message": "1 week before",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/DueDateFields.tsx",
+        30
+      ]
+    ],
+    "translation": ""
+  },
+  "oRN1Zq": {
+    "message": "10 minutes before",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/DueDateFields.tsx",
+        24
+      ]
+    ],
+    "translation": ""
   },
   "o8adVG": {
     "message": "10mb file uploads",
@@ -395,7 +459,7 @@
     "origin": [
       [
         "src/views/board/components/CalendarView.tsx",
-        568
+        586
       ]
     ],
     "translation": "14 Tage kostenlos testen · jederzeit kündbar"
@@ -420,6 +484,42 @@
     ],
     "translation": "14 Tage kostenlos testen, jederzeit kündbar"
   },
+  "Gij8ju": {
+    "message": "2 days before",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/DueDateFields.tsx",
+        29
+      ]
+    ],
+    "translation": ""
+  },
+  "yPmBS7": {
+    "message": "2 hours before",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/DueDateFields.tsx",
+        27
+      ]
+    ],
+    "translation": ""
+  },
+  "gVAI3V": {
+    "message": "30 minutes before",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/DueDateFields.tsx",
+        25
+      ]
+    ],
+    "translation": ""
+  },
   "4obmDr": {
     "message": "404 - Page Not Found | kan.bn",
     "placeholders": {},
@@ -431,6 +531,18 @@
       ]
     ],
     "translation": "404 - Seite nicht gefunden | kan.bn"
+  },
+  "cauGGg": {
+    "message": "5 minutes before",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/DueDateFields.tsx",
+        23
+      ]
+    ],
+    "translation": ""
   },
   "_rn4RE": {
     "message": "A powerful, flexible kanban app that helps you organise work, track progress, and deliver results—all in one place.",
@@ -558,7 +670,7 @@
     "origin": [
       [
         "src/views/card/index.tsx",
-        538
+        539
       ],
       [
         "src/views/public/board/CardModal.tsx",
@@ -647,7 +759,7 @@
     "origin": [
       [
         "src/views/board/components/CalendarView.tsx",
-        507
+        520
       ],
       [
         "src/views/board/components/List.tsx",
@@ -852,7 +964,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        101
+        102
       ]
     ],
     "translation": "hat {0} Labels hinzugefügt: <0>{labelList}</0>"
@@ -876,7 +988,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        131
+        132
       ]
     ],
     "translation": "hat eine Checkliste hinzugefügt"
@@ -888,7 +1000,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        134
+        135
       ]
     ],
     "translation": "hat ein Checklisten-Element hinzugefügt"
@@ -900,7 +1012,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        127
+        128
       ]
     ],
     "translation": "hat ein Label zur Karte hinzugefügt"
@@ -912,7 +1024,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        129
+        130
       ]
     ],
     "translation": "hat ein Mitglied zur Karte hinzugefügt"
@@ -924,7 +1036,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        139
+        140
       ]
     ],
     "translation": "hat einen Anhang hinzugefügt"
@@ -940,7 +1052,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        279
+        280
       ]
     ],
     "translation": "hat einen Anhang hinzugefügt <0>{0}</0>"
@@ -956,7 +1068,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        209
+        210
       ]
     ],
     "translation": "hat Checkliste <0>{0}</0> hinzugefügt"
@@ -972,7 +1084,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        233
+        234
       ]
     ],
     "translation": "hat Checklisten-Element <0>{0}</0> hinzugefügt"
@@ -988,7 +1100,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        193
+        194
       ]
     ],
     "translation": "hat Label <0>{0}</0> hinzugefügt"
@@ -1456,7 +1568,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        436
+        437
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -1532,7 +1644,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        144
+        145
       ]
     ],
     "translation": "hat die Karte archiviert"
@@ -1700,7 +1812,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        173
+        174
       ]
     ],
     "translation": "hat <0>{0}</0> der Karte zugewiesen"
@@ -1717,6 +1829,18 @@
     ],
     "translation": "Zugewiesene Personen"
   },
+  "1IVA51": {
+    "message": "At due time",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/DueDateFields.tsx",
+        22
+      ]
+    ],
+    "translation": ""
+  },
   "N7m8E-": {
     "message": "Attach files",
     "placeholders": {},
@@ -1724,11 +1848,11 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        618
+        624
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        619
+        625
       ]
     ],
     "translation": "Dateien anhängen"
@@ -1983,7 +2107,7 @@
       ],
       [
         "src/views/board/index.tsx",
-        841
+        846
       ],
       [
         "src/views/board/members/index.tsx",
@@ -1991,7 +2115,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        354
+        355
       ],
       [
         "src/views/public/board/index.tsx",
@@ -2100,7 +2224,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        859
+        864
       ]
     ],
     "translation": "Board-Name"
@@ -2857,7 +2981,7 @@
     "origin": [
       [
         "src/views/board/components/CalendarView.tsx",
-        569
+        587
       ]
     ],
     "translation": ""
@@ -2885,7 +3009,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        354
+        355
       ]
     ],
     "translation": "Karte"
@@ -2909,7 +3033,7 @@
     "origin": [
       [
         "src/views/board/useCardQuickActions.ts",
-        141
+        148
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -2925,7 +3049,7 @@
     "origin": [
       [
         "src/views/board/useCardQuickActions.ts",
-        142
+        149
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -2953,7 +3077,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        957
+        962
       ]
     ],
     "translation": "Karte verschoben"
@@ -2965,11 +3089,11 @@
     "origin": [
       [
         "src/views/card/index.tsx",
-        417
+        418
       ],
       [
         "src/views/card/index.tsx",
-        479
+        480
       ]
     ],
     "translation": "Karte nicht gefunden"
@@ -3001,7 +3125,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        412
+        417
       ]
     ],
     "translation": "Kartentitel"
@@ -3025,7 +3149,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        388
+        389
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -3069,11 +3193,11 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        65
+        67
       ],
       [
         "src/views/settings/AccountSettings.tsx",
-        77
+        79
       ],
       [
         "src/views/settings/components/ChangePasswordConfirmation.tsx",
@@ -3093,7 +3217,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        57
+        58
       ]
     ],
     "translation": "Schriftgröße der Anwendung ändern."
@@ -3105,7 +3229,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        50
+        51
       ]
     ],
     "translation": "Ändern Sie Ihre Spracheinstellungen."
@@ -3121,11 +3245,11 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        304
+        305
       ],
       [
         "src/views/card/components/ActivityList.tsx",
-        318
+        319
       ]
     ],
     "translation": "hat das Fälligkeitsdatum auf <0>{formattedDate}</0> geändert"
@@ -3137,7 +3261,7 @@
     "origin": [
       [
         "src/components/UserMenu.tsx",
-        186
+        194
       ]
     ],
     "translation": "Änderungsprotokoll"
@@ -3314,7 +3438,7 @@
     "origin": [
       [
         "src/components/Dashboard.tsx",
-        269
+        272
       ],
       [
         "src/components/WhatsNew.tsx",
@@ -3322,7 +3446,7 @@
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        423
+        428
       ],
       [
         "src/views/boards/components/BoardLabels.tsx",
@@ -3330,7 +3454,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        408
+        409
       ],
       [
         "src/views/members/components/EditMemberPermissionsModal.tsx",
@@ -3484,7 +3608,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        136
+        137
       ]
     ],
     "translation": "hat einen Checklistenpunkt abgeschlossen"
@@ -3500,7 +3624,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        250
+        251
       ]
     ],
     "translation": "hat Checklistenpunkt <0>{0}</0> abgeschlossen"
@@ -3835,7 +3959,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        395
+        396
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -3915,7 +4039,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        412
+        413
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -3963,7 +4087,7 @@
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        650
+        656
       ],
       [
         "src/views/board/components/NewListForm.tsx",
@@ -3991,7 +4115,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        661
+        667
       ]
     ],
     "translation": "Karte erstellen"
@@ -4103,11 +4227,11 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        265
+        266
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        517
+        522
       ],
       [
         "src/views/card/components/LabelSelector.tsx",
@@ -4127,7 +4251,7 @@
       ],
       [
         "src/views/board/index.tsx",
-        1023
+        1028
       ]
     ],
     "translation": "Neue Liste erstellen"
@@ -4191,7 +4315,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        123
+        124
       ]
     ],
     "translation": "hat die Karte erstellt"
@@ -4421,7 +4545,7 @@
     "origin": [
       [
         "src/components/UserMenu.tsx",
-        74
+        82
       ],
       [
         "src/views/home/components/Footer.tsx",
@@ -4518,11 +4642,11 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        84
+        86
       ],
       [
         "src/views/settings/AccountSettings.tsx",
-        92
+        94
       ],
       [
         "src/views/settings/components/DeleteAccountConfirmation.tsx",
@@ -4554,7 +4678,7 @@
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
-        445
+        446
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -4650,7 +4774,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        133
+        134
       ]
     ],
     "translation": "hat eine Checkliste gelöscht"
@@ -4662,7 +4786,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        138
+        139
       ]
     ],
     "translation": "hat ein Checklisten-Element gelöscht"
@@ -4678,7 +4802,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        225
+        226
       ]
     ],
     "translation": "hat Checkliste <0>{0}</0> gelöscht"
@@ -4694,7 +4818,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        268
+        269
       ]
     ],
     "translation": "hat Checklisten-Element <0>{0}</0> gelöscht"
@@ -4790,7 +4914,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        37
+        38
       ],
       [
         "src/views/settings/components/UpdateDisplayNameForm.tsx",
@@ -4891,7 +5015,7 @@
     "origin": [
       [
         "src/components/UserMenu.tsx",
-        197
+        205
       ],
       [
         "src/views/boards/components/TemplateBoards.tsx",
@@ -4979,7 +5103,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        296
+        297
       ],
       [
         "src/views/board/components/Filters.tsx",
@@ -4987,7 +5111,7 @@
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        572
+        577
       ],
       [
         "src/views/card/index.tsx",
@@ -5064,7 +5188,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        427
+        428
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -5249,10 +5373,22 @@
       ],
       [
         "src/views/settings/AccountSettings.tsx",
-        40
+        41
       ]
     ],
     "translation": "E-Mail"
+  },
+  "-o71sx": {
+    "message": "Email isn't configured on this server.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/NotificationSettings.tsx",
+        59
+      ]
+    ],
+    "translation": ""
   },
   "aW3TOw": {
     "message": "Email notifications",
@@ -5262,6 +5398,14 @@
       [
         "src/views/pricing/components/FeatureComparisonTable.tsx",
         247
+      ],
+      [
+        "src/views/settings/components/NotificationSettings.tsx",
+        56
+      ],
+      [
+        "src/views/settings/components/NotificationSettings.tsx",
+        64
       ]
     ],
     "translation": "E-Mail-Benachrichtigungen"
@@ -5293,6 +5437,18 @@
       ]
     ],
     "translation": "E-Mail-Sichtbarkeit"
+  },
+  "PaQ3df": {
+    "message": "Enable",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/PushPrompt.tsx",
+        81
+      ]
+    ],
+    "translation": ""
   },
   "bFREhu": {
     "message": "End of list",
@@ -6010,7 +6166,7 @@
       ],
       [
         "src/components/UserMenu.tsx",
-        205
+        213
       ]
     ],
     "translation": "Feedback"
@@ -6107,7 +6263,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        56
+        57
       ]
     ],
     "translation": "Schriftgröße"
@@ -6290,6 +6446,18 @@
     ],
     "translation": "Allgemein"
   },
+  "vaILeb": {
+    "message": "Get due date reminders on this device.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/PushPrompt.tsx",
+        62
+      ]
+    ],
+    "translation": ""
+  },
   "ZDIydz": {
     "message": "Get started",
     "placeholders": {},
@@ -6354,7 +6522,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1005
+        1010
       ]
     ],
     "translation": "Legen Sie los, indem Sie eine neue Liste erstellen"
@@ -6861,7 +7029,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        404
+        405
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -7451,7 +7619,7 @@
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
-        239
+        240
       ],
       [
         "src/views/board/components/Filters.tsx",
@@ -7459,7 +7627,7 @@
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        521
+        526
       ],
       [
         "src/views/boards/components/BoardLabels.tsx",
@@ -7511,7 +7679,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        49
+        50
       ]
     ],
     "translation": "Sprache"
@@ -7660,7 +7828,7 @@
     "origin": [
       [
         "src/components/UserMenu.tsx",
-        75
+        83
       ],
       [
         "src/views/home/components/Footer.tsx",
@@ -7692,7 +7860,7 @@
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
-        387
+        388
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -7792,7 +7960,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        662
+        663
       ]
     ],
     "translation": "Weitere Aktivitäten laden"
@@ -7816,7 +7984,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        662
+        663
       ]
     ],
     "translation": "Wird geladen ..."
@@ -7840,7 +8008,7 @@
     "origin": [
       [
         "src/components/UserMenu.tsx",
-        211
+        219
       ]
     ],
     "translation": "Abmelden"
@@ -7930,7 +8098,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        137
+        138
       ]
     ],
     "translation": "hat ein Checklistenelement als unvollständig markiert"
@@ -7946,7 +8114,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        259
+        260
       ]
     ],
     "translation": "hat Checklistenelement <0>{0}</0> als unvollständig markiert"
@@ -8034,11 +8202,11 @@
       ],
       [
         "src/views/card/components/ActivityList.tsx",
-        54
+        55
       ],
       [
         "src/views/card/components/ActivityList.tsx",
-        87
+        88
       ],
       [
         "src/views/members/index.tsx",
@@ -8090,7 +8258,7 @@
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
-        272
+        273
       ],
       [
         "src/views/board/components/Filters.tsx",
@@ -8098,7 +8266,7 @@
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        479
+        484
       ],
       [
         "src/views/card/components/MemberSelector.tsx",
@@ -8218,7 +8386,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        344
+        345
       ]
     ],
     "translation": "Verschieben nach"
@@ -8287,7 +8455,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        161
+        162
       ]
     ],
     "translation": "hat die Karte von <0>{0}</0> nach <1>{1}</1> verschoben"
@@ -8299,7 +8467,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        126
+        127
       ]
     ],
     "translation": "hat die Karte in eine andere Liste verschoben"
@@ -8375,7 +8543,7 @@
     "origin": [
       [
         "src/views/board/components/CalendarView.tsx",
-        558
+        576
       ]
     ],
     "translation": "Behalten Sie immer im Blick, was fällig ist"
@@ -8431,7 +8599,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        407
+        412
       ]
     ],
     "translation": "Neue Karte"
@@ -8495,7 +8663,7 @@
       ],
       [
         "src/views/board/index.tsx",
-        925
+        930
       ]
     ],
     "translation": "Neue Liste"
@@ -8603,7 +8771,7 @@
     "origin": [
       [
         "src/views/board/components/CalendarView.tsx",
-        327
+        340
       ]
     ],
     "translation": "Nächster Monat"
@@ -8627,7 +8795,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        190
+        191
       ]
     ],
     "translation": "Nächste Woche"
@@ -8715,7 +8883,7 @@
     "origin": [
       [
         "src/views/board/components/CalendarView.tsx",
-        513
+        526
       ]
     ],
     "translation": "Keine fälligen Karten"
@@ -8801,7 +8969,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1001
+        1006
       ]
     ],
     "translation": "Keine Listen"
@@ -8813,7 +8981,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        1006
+        1011
       ]
     ],
     "translation": "Es wurden noch keine Listen erstellt"
@@ -8882,6 +9050,42 @@
     ],
     "translation": "Keine Webhooks konfiguriert. Fügen Sie einen Webhook hinzu, um Benachrichtigungen zu erhalten."
   },
+  "EdQY6l": {
+    "message": "None",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/DueDateFields.tsx",
+        82
+      ]
+    ],
+    "translation": ""
+  },
+  "PBxg_E": {
+    "message": "Not now",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/PushPrompt.tsx",
+        66
+      ]
+    ],
+    "translation": ""
+  },
+  "CO-tCJ": {
+    "message": "Notifications are blocked. Allow them for this site in your browser settings.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/NotificationSettings.tsx",
+        36
+      ]
+    ],
+    "translation": ""
+  },
   "9h7RDh": {
     "message": "Offer",
     "placeholders": {},
@@ -8949,7 +9153,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        85
+        87
       ]
     ],
     "translation": "Sobald Sie Ihr Konto löschen, gibt es kein Zurück mehr. Diese Aktion kann nicht rückgängig gemacht werden."
@@ -8997,7 +9201,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        231
+        232
       ]
     ],
     "translation": "In neuem Tab öffnen"
@@ -9184,7 +9388,7 @@
     "origin": [
       [
         "src/components/Dashboard.tsx",
-        259
+        262
       ]
     ],
     "translation": "Passwort bereits festgelegt"
@@ -9436,7 +9640,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        323
+        324
       ]
     ],
     "translation": "Datum auswählen ..."
@@ -9631,6 +9835,10 @@
         116
       ],
       [
+        "src/components/PushPrompt.tsx",
+        75
+      ],
+      [
         "src/components/WorkspaceMenu.tsx",
         49
       ],
@@ -9644,7 +9852,7 @@
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        201
+        204
       ],
       [
         "src/views/board/components/NewListForm.tsx",
@@ -9696,7 +9904,7 @@
       ],
       [
         "src/views/card/components/ActivityList.tsx",
-        488
+        489
       ],
       [
         "src/views/card/components/AttachmentThumbnails.tsx",
@@ -9736,7 +9944,7 @@
       ],
       [
         "src/views/card/components/DueDateSelector.tsx",
-        79
+        87
       ],
       [
         "src/views/card/components/LabelSelector.tsx",
@@ -9764,11 +9972,11 @@
       ],
       [
         "src/views/card/index.tsx",
-        238
+        239
       ],
       [
         "src/views/card/index.tsx",
-        252
+        253
       ],
       [
         "src/views/members/components/DeleteMemberConfirmation.tsx",
@@ -9813,6 +10021,10 @@
       [
         "src/views/settings/components/DeleteWorkspaceConfirmation.tsx",
         54
+      ],
+      [
+        "src/views/settings/components/NotificationSettings.tsx",
+        23
       ],
       [
         "src/views/settings/components/UpdateDisplayNameForm.tsx",
@@ -9864,7 +10076,7 @@
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
-        179
+        180
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -9909,7 +10121,7 @@
     "origin": [
       [
         "src/views/board/components/CalendarView.tsx",
-        310
+        323
       ]
     ],
     "translation": "Vorheriger Monat"
@@ -10046,7 +10258,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        34
+        35
       ]
     ],
     "translation": "Profilbild"
@@ -10086,6 +10298,38 @@
       ]
     ],
     "translation": "Veröffentlichung"
+  },
+  "SZJG6-": {
+    "message": "Push notifications",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/PushPrompt.tsx",
+        58
+      ],
+      [
+        "src/views/settings/components/NotificationSettings.tsx",
+        41
+      ],
+      [
+        "src/views/settings/components/NotificationSettings.tsx",
+        43
+      ]
+    ],
+    "translation": ""
+  },
+  "ASvv72": {
+    "message": "Push notifications aren't configured on this server.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/NotificationSettings.tsx",
+        34
+      ]
+    ],
+    "translation": ""
   },
   "bfgr_e": {
     "message": "Question",
@@ -10136,6 +10380,30 @@
     ],
     "translation": "Dokumentation lesen →"
   },
+  "1zb9ne": {
+    "message": "Receive due date reminders by email.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/NotificationSettings.tsx",
+        60
+      ]
+    ],
+    "translation": ""
+  },
+  "kpM4Pv": {
+    "message": "Receive due date reminders on this device.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/NotificationSettings.tsx",
+        37
+      ]
+    ],
+    "translation": ""
+  },
   "6EWT6T": {
     "message": "Recruitment",
     "placeholders": {},
@@ -10176,6 +10444,18 @@
     ],
     "translation": "Passwort wieder eingefallen? <0><1>Anmelden</1></0>"
   },
+  "_kpR4w": {
+    "message": "Reminder",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/DueDateFields.tsx",
+        71
+      ]
+    ],
+    "translation": ""
+  },
   "qlAIQ1": {
     "message": "Remote",
     "placeholders": {},
@@ -10215,7 +10495,7 @@
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
-        337
+        338
       ]
     ],
     "translation": "Fälligkeitsdatum entfernen"
@@ -10227,7 +10507,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        637
+        643
       ]
     ],
     "translation": "Datei entfernen"
@@ -10282,7 +10562,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        115
+        116
       ]
     ],
     "translation": "hat {0} Labels entfernt: <0>{labelList}</0>"
@@ -10294,7 +10574,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        128
+        129
       ]
     ],
     "translation": "hat ein Label von der Karte entfernt"
@@ -10306,7 +10586,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        130
+        131
       ]
     ],
     "translation": "hat ein Mitglied von der Karte entfernt"
@@ -10318,7 +10598,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        140
+        141
       ]
     ],
     "translation": "hat einen Anhang entfernt"
@@ -10334,7 +10614,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        289
+        290
       ]
     ],
     "translation": "hat einen Anhang entfernt <0>{0}</0>"
@@ -10362,7 +10642,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        201
+        202
       ]
     ],
     "translation": "hat Label entfernt <0>{0}</0>"
@@ -10374,11 +10654,11 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        143
+        144
       ],
       [
         "src/views/card/components/ActivityList.tsx",
-        325
+        326
       ]
     ],
     "translation": "hat das Fälligkeitsdatum entfernt"
@@ -10390,7 +10670,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        132
+        133
       ]
     ],
     "translation": "hat eine Checkliste umbenannt"
@@ -10406,7 +10686,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        217
+        218
       ]
     ],
     "translation": "hat Checkliste umbenannt <0>{0}</0>"
@@ -10422,7 +10702,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        241
+        242
       ]
     ],
     "translation": "hat Checklistenelement umbenannt in <0>{0}</0>"
@@ -10643,6 +10923,10 @@
         177
       ],
       [
+        "src/views/board/components/CardDueDateModal.tsx",
+        45
+      ],
+      [
         "src/views/card/components/Comment.tsx",
         210
       ],
@@ -10820,7 +11104,7 @@
     "origin": [
       [
         "src/views/board/components/CalendarView.tsx",
-        561
+        579
       ]
     ],
     "translation": "Sehen Sie alle Ihre Karten über den Monat hinweg und verschieben Sie sie per Drag & Drop, um sie neu zu planen. Verfügbar in kostenpflichtigen Tarifen."
@@ -10976,7 +11260,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        170
+        171
       ]
     ],
     "translation": "hat sich die Karte selbst zugewiesen"
@@ -11088,7 +11372,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        69
+        71
       ]
     ],
     "translation": "Legen Sie ein Passwort fest, um die passwortbasierte Anmeldung zu aktivieren."
@@ -11100,11 +11384,11 @@
     "origin": [
       [
         "src/views/board/components/CardDueDateModal.tsx",
-        20
+        28
       ],
       [
         "src/views/card/components/DueDateSelector.tsx",
-        133
+        138
       ]
     ],
     "translation": "Fälligkeitsdatum festlegen"
@@ -11116,11 +11400,11 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        65
+        67
       ],
       [
         "src/views/settings/AccountSettings.tsx",
-        77
+        79
       ],
       [
         "src/views/settings/components/ChangePasswordConfirmation.tsx",
@@ -11140,7 +11424,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        141
+        142
       ]
     ],
     "translation": "hat das Fälligkeitsdatum festgelegt"
@@ -11180,7 +11464,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        30
+        31
       ]
     ],
     "translation": "Einstellungen | Konto"
@@ -11264,7 +11548,7 @@
     "origin": [
       [
         "src/components/UserMenu.tsx",
-        167
+        175
       ]
     ],
     "translation": "Tastenkombinationen"
@@ -11531,7 +11815,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        329
+        334
       ]
     ],
     "translation": "Einige Anhänge sind fehlgeschlagen"
@@ -11793,7 +12077,7 @@
     "origin": [
       [
         "src/components/UserMenu.tsx",
-        178
+        186
       ],
       [
         "src/views/pricing/components/FeatureComparisonTable.tsx",
@@ -11822,7 +12106,7 @@
     "origin": [
       [
         "src/components/UserMenu.tsx",
-        73
+        81
       ],
       [
         "src/views/home/components/Footer.tsx",
@@ -11898,11 +12182,11 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        841
+        846
       ],
       [
         "src/views/board/index.tsx",
-        878
+        883
       ]
     ],
     "translation": "Vorlage"
@@ -12180,7 +12464,7 @@
     "origin": [
       [
         "src/views/board/index.tsx",
-        958
+        963
       ]
     ],
     "translation": "Die Karte befindet sich jetzt in {listName}."
@@ -12199,7 +12483,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        330
+        335
       ]
     ],
     "translation": "Die Karte wurde erstellt, aber {failedCount} von {0} Anhängen konnten nicht hochgeladen werden."
@@ -12305,7 +12589,7 @@
     "origin": [
       [
         "src/components/UserMenu.tsx",
-        144
+        152
       ]
     ],
     "translation": "Design"
@@ -12398,6 +12682,18 @@
     ],
     "translation": "Diese Board-URL ist bereits vergeben"
   },
+  "r-lUWS": {
+    "message": "This browser doesn't support push notifications. On iPhone and iPad, add Kan to your home screen and open it from there.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/NotificationSettings.tsx",
+        32
+      ]
+    ],
+    "translation": ""
+  },
   "qJ-Sdy": {
     "message": "This card is archived.",
     "placeholders": {},
@@ -12405,7 +12701,7 @@
     "origin": [
       [
         "src/views/card/index.tsx",
-        423
+        424
       ]
     ],
     "translation": "Diese Karte ist archiviert."
@@ -12565,7 +12861,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        405
+        406
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -12573,6 +12869,18 @@
       ]
     ],
     "translation": "Ticket-ID in die Zwischenablage kopiert"
+  },
+  "LhMjLm": {
+    "message": "Time",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/DueDateFields.tsx",
+        58
+      ]
+    ],
+    "translation": ""
   },
   "MHrjPM": {
     "message": "Title",
@@ -12585,7 +12893,7 @@
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
-        200
+        203
       ]
     ],
     "translation": "Titel"
@@ -12626,11 +12934,11 @@
     "origin": [
       [
         "src/views/board/components/CalendarView.tsx",
-        322
+        335
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
-        187
+        188
       ]
     ],
     "translation": "Heute"
@@ -12666,7 +12974,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        188
+        189
       ]
     ],
     "translation": "Morgen"
@@ -12871,7 +13179,7 @@
     "origin": [
       [
         "src/views/card/index.tsx",
-        251
+        252
       ]
     ],
     "translation": "Label konnte nicht hinzugefügt werden"
@@ -12907,7 +13215,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextMenu.tsx",
-        407
+        408
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -12927,7 +13235,7 @@
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
-        390
+        391
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -12951,7 +13259,7 @@
     "origin": [
       [
         "src/views/board/components/NewCardForm.tsx",
-        198
+        201
       ]
     ],
     "translation": "Karte konnte nicht erstellt werden"
@@ -13115,7 +13423,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        487
+        488
       ]
     ],
     "translation": "Aktivitäten konnten nicht geladen werden"
@@ -13292,7 +13600,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        237
+        238
       ]
     ],
     "translation": "Karte konnte nicht aktualisiert werden"
@@ -13340,7 +13648,7 @@
     "origin": [
       [
         "src/views/card/components/DueDateSelector.tsx",
-        78
+        86
       ]
     ],
     "translation": "Fälligkeitsdatum konnte nicht aktualisiert werden"
@@ -13384,6 +13692,22 @@
       ]
     ],
     "translation": "Mitglieder konnten nicht aktualisiert werden"
+  },
+  "Q0gyjs": {
+    "message": "Unable to update notification settings",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/PushPrompt.tsx",
+        74
+      ],
+      [
+        "src/views/settings/components/NotificationSettings.tsx",
+        22
+      ]
+    ],
+    "translation": ""
   },
   "GYv20o": {
     "message": "Unable to update permissions",
@@ -13436,7 +13760,7 @@
     "origin": [
       [
         "src/views/card/index.tsx",
-        431
+        432
       ]
     ],
     "translation": "Wiederherstellen"
@@ -13476,7 +13800,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        145
+        146
       ]
     ],
     "translation": "hat die Karte wiederhergestellt"
@@ -13492,7 +13816,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        184
+        185
       ]
     ],
     "translation": "hat <0>{0}</0> von der Karte entfernt"
@@ -13504,7 +13828,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        181
+        182
       ]
     ],
     "translation": "hat sich selbst von der Karte entfernt"
@@ -13767,7 +14091,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        135
+        136
       ]
     ],
     "translation": "hat ein Checklisten-Element aktualisiert"
@@ -13779,7 +14103,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        125
+        126
       ]
     ],
     "translation": "hat die Beschreibung aktualisiert"
@@ -13791,7 +14115,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        142
+        143
       ]
     ],
     "translation": "hat das Fälligkeitsdatum aktualisiert"
@@ -13803,7 +14127,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        124
+        125
       ]
     ],
     "translation": "hat den Titel aktualisiert"
@@ -13819,7 +14143,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        153
+        154
       ]
     ],
     "translation": "hat den Titel zu <0>{0}</0> aktualisiert"
@@ -13831,7 +14155,7 @@
     "origin": [
       [
         "src/views/board/components/CalendarView.tsx",
-        564
+        582
       ],
       [
         "src/views/members/index.tsx",
@@ -14483,6 +14807,18 @@
     "translation": "Warum ein Open-Source-Trello erstellen?",
     "obsolete": true
   },
+  "oqjYPV": {
+    "message": "Without a time, the card is due at 00:00.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/DueDateFields.tsx",
+        91
+      ]
+    ],
+    "translation": ""
+  },
   "msdGrv": {
     "message": "Works with any MCP client",
     "placeholders": {},
@@ -14837,7 +15173,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        68
+        70
       ]
     ],
     "translation": "Sie sind dabei, Ihr Passwort zu ändern."
@@ -14933,11 +15269,11 @@
       ],
       [
         "src/views/board/index.tsx",
-        912
+        917
       ],
       [
         "src/views/board/index.tsx",
-        1012
+        1017
       ],
       [
         "src/views/boards/components/BoardsList.tsx",
@@ -15087,7 +15423,7 @@
     "origin": [
       [
         "src/components/Dashboard.tsx",
-        261
+        264
       ]
     ],
     "translation": "Ihr Konto hat bereits ein Passwort. Sie können es in Ihren Kontoeinstellungen ändern."

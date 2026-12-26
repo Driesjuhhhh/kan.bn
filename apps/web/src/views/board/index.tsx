@@ -813,10 +813,15 @@ export default function BoardPage({ isTemplate }: { isTemplate?: boolean }) {
               boardData && findCardInList(boardData, entityId)?.card.dueDate
             }
             weekStartsOn={workspace.weekStartDay}
-            onSelect={(dueDate) =>
+            reminderMinutes={
+              boardData &&
+              findCardInList(boardData, entityId)?.card.reminderMinutes
+            }
+            onSave={(dueDate, reminderMinutes) =>
               quickActions.setDueDate.mutate({
                 cardPublicId: entityId,
                 dueDate,
+                reminderMinutes,
               })
             }
           />

@@ -1,21 +1,22 @@
 import { t } from "@lingui/core/macro";
 import { useMutation } from "@tanstack/react-query";
-import { format } from "date-fns";
 import { useEffect, useMemo, useState } from "react";
 import { HiMiniPlus } from "react-icons/hi2";
 
-import DateSelector from "~/components/DateSelector";
+import { DueDateFields } from "~/components/DueDateFields";
 import { usePopup } from "~/providers/popup";
 import { useWorkspace } from "~/providers/workspace";
 import { useBoardCache } from "~/utils/boardCache";
 import { useCardCache } from "~/utils/cardCache";
 import { invalidateCard } from "~/utils/cardInvalidation";
 import { updateCardFromInput } from "~/utils/cardMutations";
+import { formatDueDate } from "~/utils/dueDate";
 
 interface DueDateSelectorProps {
   cardPublicId: string;
   /** ISO string, as the API returns it. */
   dueDate: string | null | undefined;
+  reminderMinutes: number | null | undefined;
   isLoading?: boolean;
   disabled?: boolean;
 }
@@ -23,6 +24,7 @@ interface DueDateSelectorProps {
 export function DueDateSelector({
   cardPublicId,
   dueDate: dueDateIso,
+  reminderMinutes = null,
   isLoading = false,
   disabled = false,
 }: DueDateSelectorProps) {
@@ -44,12 +46,14 @@ export function DueDateSelector({
   const [pendingDate, setPendingDate] = useState<Date | null | undefined>(
     dueDate,
   );
+  const [pendingReminder, setPendingReminder] = useState(reminderMinutes);
 
   useEffect(() => {
     if (!isOpen) {
       setPendingDate(dueDate);
+      setPendingReminder(reminderMinutes);
     }
-  }, [dueDate, isOpen]);
+  }, [dueDate, reminderMinutes, isOpen]);
 
   const updateDueDate = useMutation({
     mutationFn: updateCardFromInput,
@@ -67,6 +71,10 @@ export function DueDateSelector({
             update.dueDate !== undefined
               ? (update.dueDate?.toISOString() ?? null)
               : oldCard.dueDate,
+          reminderMinutes:
+            update.reminderMinutes !== undefined
+              ? update.reminderMinutes
+              : oldCard.reminderMinutes,
         };
       });
 
@@ -86,10 +94,6 @@ export function DueDateSelector({
     },
   });
 
-  const handleDateSelect = (date: Date | undefined) => {
-    setPendingDate(date ?? null);
-  };
-
   const handleBackdropClick = () => {
     const pendingIsNull = pendingDate === null || pendingDate === undefined;
     const dueIsNull = dueDate === null || dueDate === undefined;
@@ -107,10 +111,11 @@ export function DueDateSelector({
 
     setIsOpen(false);
 
-    if (dateChanged) {
+    if (dateChanged || pendingReminder !== reminderMinutes) {
       updateDueDate.mutate({
         cardPublicId,
         dueDate: pendingDate ?? null,
+        reminderMinutes: pendingReminder,
       });
     }
   };
@@ -126,7 +131,7 @@ export function DueDateSelector({
         {isLoading ? (
           <div className="h-3 w-20 animate-pulse rounded bg-light-300 dark:bg-dark-300" />
         ) : dueDate ? (
-          <span>{format(dueDate, "MMM d, yyyy")}</span>
+          <span>{formatDueDate(dueDate, "MMM d, yyyy")}</span>
         ) : (
           <>
             <HiMiniPlus size={22} className="pr-2" />
@@ -146,10 +151,14 @@ export function DueDateSelector({
               e.stopPropagation();
             }}
           >
-            <DateSelector
-              selectedDate={pendingDate ?? undefined}
-              onDateSelect={handleDateSelect}
+            <DueDateFields
+              dueDate={pendingDate ?? null}
+              reminderMinutes={pendingReminder}
               weekStartsOn={workspace.weekStartDay}
+              onChange={(date, reminder) => {
+                setPendingDate(date);
+                setPendingReminder(reminder);
+              }}
             />
           </div>
         </>

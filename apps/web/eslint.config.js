@@ -5,7 +5,7 @@ import reactConfig from "@kan/eslint-config/react";
 /** @type {import('typescript-eslint').Config} */
 export default [
   {
-    ignores: [".next/**", "src/locales/**"],
+    ignores: [".next/**", "src/locales/**", "public/sw.js"],
   },
   ...baseConfig,
   ...reactConfig,

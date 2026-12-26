@@ -20,6 +20,7 @@ import { useWorkspace, WorkspaceProvider } from "~/providers/workspace";
 import { ChangePasswordFormConfirmation } from "~/views/settings/components/ChangePasswordConfirmation";
 import Button from "./Button";
 import Modal from "./modal";
+import { PushPrompt } from "./PushPrompt";
 import SideNavigation from "./SideNavigation";
 
 interface DashboardProps {
@@ -249,6 +250,8 @@ export default function Dashboard({
           </div>
         </div>
       </div>
+
+      {session?.user && <PushPrompt />}
 
       <Modal
         modalSize="sm"

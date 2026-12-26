@@ -38,6 +38,7 @@ import Button from "~/components/Button";
 import LabelIcon from "~/components/LabelIcon";
 import { useLocalisation } from "~/hooks/useLocalisation";
 import { track } from "~/utils/analytics";
+import { hasTime, keepTime } from "~/utils/dueDate";
 import { isPlaceholderPublicId } from "~/utils/helpers";
 
 const MAX_CARDS_PER_DAY = 3;
@@ -49,6 +50,11 @@ interface CalendarCard {
   dueDate: string | null;
   labels: { name: string; colourCode: string | null }[];
 }
+
+const dueTime = (card: CalendarCard) => {
+  const date = card.dueDate && new Date(card.dueDate);
+  return date && hasTime(date) ? format(date, "HH:mm") : null;
+};
 
 interface DraggableCalendarCardProps {
   card: CalendarCard;
@@ -98,6 +104,11 @@ function DraggableCalendarCard({
             <LabelIcon colourCode={card.labels[0].colourCode} />
           )}
         </span>
+        {dueTime(card) && (
+          <span className="flex-none text-light-800 dark:text-dark-800">
+            {dueTime(card)}
+          </span>
+        )}
         <span className="flex-auto truncate text-light-1000 dark:text-dark-1000">
           {card.title}
         </span>
@@ -288,8 +299,10 @@ const CalendarView = ({
     if (!targetDay) return;
 
     const cardPublicId = String(active.id);
-    setPendingMove({ cardPublicId, dueDate: targetDay.date });
-    onCardDrop(cardPublicId, targetDay.date, () => setPendingMove(null));
+    const card = sourceDay.cards.find((card) => card.publicId === active.id);
+    const dueDate = keepTime(targetDay.date, card?.dueDate);
+    setPendingMove({ cardPublicId, dueDate });
+    onCardDrop(cardPublicId, dueDate, () => setPendingMove(null));
   };
 
   const navButtonClasses =
@@ -531,6 +544,11 @@ const CalendarView = ({
                             <LabelIcon colourCode={card.labels[0].colourCode} />
                           )}
                         </span>
+                        {dueTime(card) && (
+                          <span className="flex-none text-xs text-light-800 dark:text-dark-800">
+                            {dueTime(card)}
+                          </span>
+                        )}
                         <span className="flex-auto truncate text-sm text-light-1000 dark:text-dark-1000">
                           {card.title}
                         </span>

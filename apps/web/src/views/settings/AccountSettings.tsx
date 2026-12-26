@@ -14,6 +14,7 @@ import { useModal } from "~/providers/modal";
 import Avatar from "./components/Avatar";
 import { ChangePasswordFormConfirmation } from "./components/ChangePasswordConfirmation";
 import { DeleteAccountConfirmation } from "./components/DeleteAccountConfirmation";
+import { NotificationSettings } from "./components/NotificationSettings";
 import { SettingsRow } from "./components/SettingsRow";
 import UpdateDisplayNameForm from "./components/UpdateDisplayNameForm";
 
@@ -59,6 +60,7 @@ export default function AccountSettings() {
             <FontSizeSelector />
           </SettingsRow>
         </div>
+        <NotificationSettings />
         {isCredentialsEnabled && (
           <div className="py-3">
             <SettingsRow
