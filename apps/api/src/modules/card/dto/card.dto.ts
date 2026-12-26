@@ -12,10 +12,9 @@ const dueDateInput = isoDate
   .nullable()
   .optional();
 const reminderMinutesInput = z
-  .number()
-  .int()
-  .min(0)
-  .max(40320)
+  .array(z.number().int().min(0).max(40320))
+  .max(10)
+  .transform((value) => [...new Set(value)].sort((a, b) => a - b))
   .nullable()
   .optional();
 
@@ -205,7 +204,7 @@ export const CardDetailSchema = z.object({
   cardNumber: z.number().nullable(),
   index: z.number(),
   dueDate: isoDate.nullable(),
-  reminderMinutes: z.number().nullable(),
+  reminderMinutes: z.array(z.number()).nullable(),
   createdBy: z.string().nullable(),
   archivedAt: isoDate.nullable(),
   labels: z.array(labelSchema),

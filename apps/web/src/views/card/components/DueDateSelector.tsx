@@ -16,7 +16,7 @@ interface DueDateSelectorProps {
   cardPublicId: string;
   /** ISO string, as the API returns it. */
   dueDate: string | null | undefined;
-  reminderMinutes: number | null | undefined;
+  reminderMinutes: number[] | null | undefined;
   isLoading?: boolean;
   disabled?: boolean;
 }
@@ -46,14 +46,12 @@ export function DueDateSelector({
   const [pendingDate, setPendingDate] = useState<Date | null | undefined>(
     dueDate,
   );
-  const [pendingReminder, setPendingReminder] = useState(reminderMinutes);
 
   useEffect(() => {
     if (!isOpen) {
       setPendingDate(dueDate);
-      setPendingReminder(reminderMinutes);
     }
-  }, [dueDate, reminderMinutes, isOpen]);
+  }, [dueDate, isOpen]);
 
   const updateDueDate = useMutation({
     mutationFn: updateCardFromInput,
@@ -111,11 +109,12 @@ export function DueDateSelector({
 
     setIsOpen(false);
 
-    if (dateChanged || pendingReminder !== reminderMinutes) {
+    if (dateChanged) {
       updateDueDate.mutate({
         cardPublicId,
         dueDate: pendingDate ?? null,
-        reminderMinutes: pendingReminder,
+        // Clearing the date also clears its reminders.
+        ...(!pendingDate && { reminderMinutes: null }),
       });
     }
   };
@@ -153,12 +152,10 @@ export function DueDateSelector({
           >
             <DueDateFields
               dueDate={pendingDate ?? null}
-              reminderMinutes={pendingReminder}
+              reminderMinutes={reminderMinutes}
+              showReminder={false}
               weekStartsOn={workspace.weekStartDay}
-              onChange={(date, reminder) => {
-                setPendingDate(date);
-                setPendingReminder(reminder);
-              }}
+              onChange={(date) => setPendingDate(date)}
             />
           </div>
         </>

@@ -91,7 +91,7 @@ export const cards = pgTable(
     ),
     dueDate: timestamp("dueDate"),
     // Minutes before dueDate; null means no reminder.
-    reminderMinutes: integer("reminderMinutes"),
+    reminderMinutes: integer("reminderMinutes").array(),
     reminderSentAt: timestamp("reminderSentAt"),
     // Title words rank above description words; tags are stripped from the HTML description.
     searchVector: tsvector("searchVector").generatedAlwaysAs(

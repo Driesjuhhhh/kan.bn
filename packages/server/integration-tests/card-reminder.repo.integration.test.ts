@@ -7,7 +7,7 @@ import { boards, cards, lists, pushSubscriptions } from "@kan/db/schema";
 
 import { createTestDb, seedTestData } from "./test-db";
 
-it("re-arms a sent reminder only when its timing changes", async () => {
+it("re-arms a sent reminder only when the due date changes", async () => {
   const db = await createTestDb();
   const { user, workspace } = await seedTestData(db);
   const [board] = await db
@@ -39,7 +39,7 @@ it("re-arms a sent reminder only when its timing changes", async () => {
     workspaceId: workspace.id,
     position: "end",
     dueDate,
-    reminderMinutes: 10,
+    reminderMinutes: [10],
   });
 
   const sentAt = new Date("2026-12-31T00:00:00.000Z");
@@ -53,10 +53,10 @@ it("re-arms a sent reminder only when its timing changes", async () => {
   };
 
   expect(await sentAtAfter({ title: "b" })).toEqual(sentAt);
-  expect(await sentAtAfter({ dueDate, reminderMinutes: 10 })).toEqual(sentAt);
+  expect(await sentAtAfter({ dueDate, reminderMinutes: [10] })).toEqual(sentAt);
   expect(await sentAtAfter({ dueDate: new Date("2027-01-02") })).toBeNull();
-  expect(await sentAtAfter({ reminderMinutes: 0 })).toBeNull();
-  expect(await sentAtAfter({ reminderMinutes: null })).toBeNull();
+  expect(await sentAtAfter({ reminderMinutes: [0, 60] })).toEqual(sentAt);
+  expect(await sentAtAfter({ reminderMinutes: null })).toEqual(sentAt);
   expect(await sentAtAfter({ dueDate: null })).toBeNull();
   expect(await sentAtAfter({ dueDate: null })).toEqual(sentAt);
 

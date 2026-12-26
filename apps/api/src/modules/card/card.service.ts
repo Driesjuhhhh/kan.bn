@@ -90,7 +90,7 @@ export class CardService {
     memberPublicIds: string[];
     position: "start" | "end";
     dueDate?: Date | null;
-    reminderMinutes?: number | null;
+    reminderMinutes?: number[] | null;
     userId: string;
     userName: string;
   }) {
@@ -847,7 +847,7 @@ export class CardService {
     beforeCardPublicId?: string;
     listPublicId?: string;
     dueDate?: Date | null;
-    reminderMinutes?: number | null;
+    reminderMinutes?: number[] | null;
     userId: string;
     userName: string;
   }) {

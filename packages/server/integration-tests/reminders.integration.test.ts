@@ -77,7 +77,7 @@ describe("sendDueReminders", () => {
     listId = list!.id;
   });
 
-  const addCard = (title: string, dueDate: Date, reminderMinutes = 10) =>
+  const addCard = (title: string, dueDate: Date, reminderMinutes = [10]) =>
     cardRepo.create(db, {
       title,
       description: null,
@@ -123,6 +123,16 @@ describe("sendDueReminders", () => {
       "Reminder: due now",
       "Reminder: yesterday",
     ]);
+  });
+
+  it("sends once for every reminder on a card", async () => {
+    await enable(userId, false, true);
+    await addCard("a", minutesFromNow(60), [5, 30]);
+
+    for (const minute of [29, 30, 31, 54, 55, 56])
+      await sendDueReminders(db, minutesFromNow(minute));
+
+    expect(sendEmail).toHaveBeenCalledTimes(2);
   });
 
   it("claims in batches until nothing is due", async () => {

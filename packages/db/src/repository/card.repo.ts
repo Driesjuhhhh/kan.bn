@@ -74,7 +74,7 @@ export const create = async (
     workspaceId: number;
     position: "start" | "end" | Slot;
     dueDate?: Date | null;
-    reminderMinutes?: number | null;
+    reminderMinutes?: number[] | null;
   },
 ) => {
   return db.transaction(async (tx) => {
@@ -289,20 +289,12 @@ export const update = async (
     title?: string;
     description?: string | null;
     dueDate?: Date | null;
-    reminderMinutes?: number | null;
+    reminderMinutes?: number[] | null;
   },
   args: {
     cardPublicId: string;
   },
 ) => {
-  // Re-arm the reminder only when its timing really changes.
-  const changed = (["dueDate", "reminderMinutes"] as const)
-    .filter((key) => cardInput[key] !== undefined)
-    .map(
-      (key) =>
-        sql`${cards[key]} is distinct from ${sql.param(cardInput[key], cards[key])}`,
-    );
-
   const [result] = await db
     .update(cards)
     .set({
@@ -310,9 +302,11 @@ export const update = async (
       description: cardInput.description,
       dueDate: cardInput.dueDate !== undefined ? cardInput.dueDate : undefined,
       reminderMinutes: cardInput.reminderMinutes,
-      reminderSentAt: changed.length
-        ? sql`case when ${sql.join(changed, sql` or `)} then null else ${cards.reminderSentAt} end`
-        : undefined,
+      // Only a moved due date re-arms: an added reminder has its own trigger time.
+      reminderSentAt:
+        cardInput.dueDate !== undefined
+          ? sql`case when ${cards.dueDate} is distinct from ${sql.param(cardInput.dueDate, cards.dueDate)} then null else ${cards.reminderSentAt} end`
+          : undefined,
       updatedAt: new Date(),
     })
     .where(and(eq(cards.publicId, args.cardPublicId), isNull(cards.deletedAt)))
@@ -1000,10 +994,12 @@ export const claimDueReminders = (db: dbClient, now: Date, limit: number) => {
       .from(cards)
       .where(
         and(
-          isNull(cards.reminderSentAt),
           isNull(cards.deletedAt),
           isNull(cards.archivedAt),
-          sql`${cards.dueDate} - ${cards.reminderMinutes} * interval '1 minute' <= ${sql.param(now, cards.dueDate)}`,
+          // Some reminder has passed that is newer than the last one sent.
+          sql`exists (select 1 from unnest(${cards.reminderMinutes}) as r(m)
+            where ${cards.dueDate} - r.m * interval '1 minute' <= ${sql.param(now, cards.dueDate)}
+            and (${cards.reminderSentAt} is null or ${cards.reminderSentAt} < ${cards.dueDate} - r.m * interval '1 minute'))`,
           gte(cards.dueDate, new Date(now.getTime() - 24 * 60 * 60 * 1000)),
           inArray(
             cards.listId,

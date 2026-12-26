@@ -292,7 +292,7 @@ export type BoardDetailDtoOutputListsItemCardsItem = {
      */
   dueDate: string | null;
   /** @nullable */
-  reminderMinutes: number | null;
+  reminderMinutes: number[] | null;
   /** The card's labels, found in the board's labels. */
   labelPublicIds: string[];
   /** The card's members, found in the board's members. */
@@ -483,7 +483,7 @@ export type BoardBySlugDtoOutputListsItemCardsItem = {
      */
   dueDate: string | null;
   /** @nullable */
-  reminderMinutes: number | null;
+  reminderMinutes: number[] | null;
   /** The card's labels, found in the board's labels. */
   labelPublicIds: string[];
   attachments: BoardBySlugDtoOutputListsItemCardsItemAttachmentsItem[];
@@ -674,11 +674,12 @@ export interface CreateCardDto {
   dueDate?: string | null;
   /**
      * Send a reminder this many minutes before the due date (0 = at the due time, max 40320).
-     * @minimum 0
-     * @maximum 40320
+     * @maxItems 10
      * @nullable
+     * @items.minimum 0
+     * @items.maximum 40320
      */
-  reminderMinutes?: number | null;
+  reminderMinutes?: number[] | null;
 }
 
 export type CardDetailDtoOutputLabelsItem = {
@@ -789,7 +790,7 @@ export interface CardDetailDtoOutput {
      */
   dueDate: string | null;
   /** @nullable */
-  reminderMinutes: number | null;
+  reminderMinutes: number[] | null;
   /** @nullable */
   createdBy: string | null;
   /**
@@ -838,11 +839,12 @@ export interface UpdateCardDto {
   dueDate?: string | null;
   /**
      * Send a reminder this many minutes before the due date (0 = at the due time, max 40320), or null for none.
-     * @minimum 0
-     * @maximum 40320
+     * @maxItems 10
      * @nullable
+     * @items.minimum 0
+     * @items.maximum 40320
      */
-  reminderMinutes?: number | null;
+  reminderMinutes?: number[] | null;
 }
 
 export interface DuplicateCardDto {

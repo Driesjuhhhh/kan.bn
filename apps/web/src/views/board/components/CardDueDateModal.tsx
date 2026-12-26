@@ -12,9 +12,9 @@ export function CardDueDateModal({
   onSave,
 }: {
   dueDate: string | null | undefined;
-  reminderMinutes: number | null | undefined;
+  reminderMinutes: number[] | null | undefined;
   weekStartsOn: 0 | 1 | 6;
-  onSave: (dueDate: Date | null, reminderMinutes: number | null) => void;
+  onSave: (dueDate: Date | null, reminderMinutes: number[] | null) => void;
 }) {
   const { closeModal } = useModal();
   const [value, setValue] = useState(() => ({

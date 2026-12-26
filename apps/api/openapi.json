@@ -6371,7 +6371,10 @@
                         "nullable": true
                       },
                       "reminderMinutes": {
-                        "type": "number",
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        },
                         "nullable": true
                       },
                       "labelPublicIds": {
@@ -6828,7 +6831,10 @@
                         "nullable": true
                       },
                       "reminderMinutes": {
-                        "type": "number",
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        },
                         "nullable": true
                       },
                       "labelPublicIds": {
@@ -7200,9 +7206,13 @@
             "nullable": true
           },
           "reminderMinutes": {
-            "type": "integer",
-            "minimum": 0,
-            "maximum": 40320,
+            "maxItems": 10,
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 40320
+            },
             "description": "Send a reminder this many minutes before the due date (0 = at the due time, max 40320).",
             "nullable": true
           }
@@ -7243,7 +7253,10 @@
             "nullable": true
           },
           "reminderMinutes": {
-            "type": "number",
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
             "nullable": true
           },
           "createdBy": {
@@ -7561,9 +7574,13 @@
             "nullable": true
           },
           "reminderMinutes": {
-            "type": "integer",
-            "minimum": 0,
-            "maximum": 40320,
+            "maxItems": 10,
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 40320
+            },
             "description": "Send a reminder this many minutes before the due date (0 = at the due time, max 40320), or null for none.",
             "nullable": true
           }

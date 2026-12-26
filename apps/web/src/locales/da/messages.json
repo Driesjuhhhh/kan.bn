@@ -92,7 +92,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        355
+        368
       ]
     ],
     "translation": "{0} | {1}"
@@ -241,6 +241,22 @@
     ],
     "translation": "{boardCount, plural, one {Importér tavle (1)} other {Importér tavler ({boardCount})}}"
   },
+  "f1HVsp": {
+    "message": "{minutes} minutes before",
+    "placeholders": {
+      "minutes": [
+        "minutes"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/components/reminderOptions.ts",
+        19
+      ]
+    ],
+    "translation": ""
+  },
   "yndBF-": {
     "message": "{projectCount, plural, one {Import project (1)} other {Import projects ({projectCount})}}",
     "placeholders": {
@@ -271,7 +287,8 @@
         39
       ]
     ],
-    "translation": ""
+    "translation": "",
+    "obsolete": true
   },
   "9lFfqv": {
     "message": "/month",
@@ -352,8 +369,8 @@
     "comments": [],
     "origin": [
       [
-        "src/components/DueDateFields.tsx",
-        28
+        "src/components/reminderOptions.ts",
+        13
       ]
     ],
     "translation": ""
@@ -364,8 +381,8 @@
     "comments": [],
     "origin": [
       [
-        "src/components/DueDateFields.tsx",
-        26
+        "src/components/reminderOptions.ts",
+        11
       ]
     ],
     "translation": ""
@@ -392,8 +409,8 @@
     "comments": [],
     "origin": [
       [
-        "src/components/DueDateFields.tsx",
-        30
+        "src/components/reminderOptions.ts",
+        15
       ]
     ],
     "translation": ""
@@ -404,8 +421,8 @@
     "comments": [],
     "origin": [
       [
-        "src/components/DueDateFields.tsx",
-        24
+        "src/components/reminderOptions.ts",
+        8
       ]
     ],
     "translation": ""
@@ -484,14 +501,26 @@
     ],
     "translation": ""
   },
+  "Bxh8FW": {
+    "message": "15 minutes before",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/reminderOptions.ts",
+        9
+      ]
+    ],
+    "translation": ""
+  },
   "Gij8ju": {
     "message": "2 days before",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
-        "src/components/DueDateFields.tsx",
-        29
+        "src/components/reminderOptions.ts",
+        14
       ]
     ],
     "translation": ""
@@ -502,8 +531,8 @@
     "comments": [],
     "origin": [
       [
-        "src/components/DueDateFields.tsx",
-        27
+        "src/components/reminderOptions.ts",
+        12
       ]
     ],
     "translation": ""
@@ -514,8 +543,8 @@
     "comments": [],
     "origin": [
       [
-        "src/components/DueDateFields.tsx",
-        25
+        "src/components/reminderOptions.ts",
+        10
       ]
     ],
     "translation": ""
@@ -538,8 +567,8 @@
     "comments": [],
     "origin": [
       [
-        "src/components/DueDateFields.tsx",
-        23
+        "src/components/reminderOptions.ts",
+        7
       ]
     ],
     "translation": ""
@@ -670,7 +699,7 @@
     "origin": [
       [
         "src/views/card/index.tsx",
-        539
+        552
       ],
       [
         "src/views/public/board/CardModal.tsx",
@@ -925,6 +954,18 @@
       ]
     ],
     "translation": "Tilføj medlem"
+  },
+  "v8gXQ8": {
+    "message": "Add reminder",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ReminderSelector.tsx",
+        100
+      ]
+    ],
+    "translation": ""
   },
   "pBsoKL": {
     "message": "Add to favorites",
@@ -1835,8 +1876,8 @@
     "comments": [],
     "origin": [
       [
-        "src/components/DueDateFields.tsx",
-        22
+        "src/components/reminderOptions.ts",
+        6
       ]
     ],
     "translation": ""
@@ -2115,7 +2156,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        355
+        368
       ],
       [
         "src/views/public/board/index.tsx",
@@ -3009,7 +3050,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        355
+        368
       ]
     ],
     "translation": "Kort"
@@ -3089,11 +3130,11 @@
     "origin": [
       [
         "src/views/card/index.tsx",
-        418
+        431
       ],
       [
         "src/views/card/index.tsx",
-        480
+        493
       ]
     ],
     "translation": "Kortet blev ikke fundet"
@@ -3261,7 +3302,7 @@
     "origin": [
       [
         "src/components/UserMenu.tsx",
-        194
+        202
       ]
     ],
     "translation": ""
@@ -3454,7 +3495,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        409
+        422
       ],
       [
         "src/views/members/components/EditMemberPermissionsModal.tsx",
@@ -4519,7 +4560,7 @@
     "origin": [
       [
         "src/components/UserMenu.tsx",
-        82
+        90
       ],
       [
         "src/views/home/components/Footer.tsx",
@@ -4976,7 +5017,7 @@
     "origin": [
       [
         "src/components/UserMenu.tsx",
-        205
+        213
       ],
       [
         "src/views/boards/components/TemplateBoards.tsx",
@@ -5076,7 +5117,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        147
+        148
       ]
     ],
     "translation": "Forfaldsdato"
@@ -5406,7 +5447,7 @@
     "origin": [
       [
         "src/components/PushPrompt.tsx",
-        81
+        116
       ]
     ],
     "translation": ""
@@ -6114,7 +6155,7 @@
       ],
       [
         "src/components/UserMenu.tsx",
-        213
+        221
       ]
     ],
     "translation": "Feedback"
@@ -6401,7 +6442,7 @@
     "origin": [
       [
         "src/components/PushPrompt.tsx",
-        62
+        97
       ]
     ],
     "translation": ""
@@ -7578,7 +7619,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        127
+        128
       ]
     ],
     "translation": "Etiketter"
@@ -7750,7 +7791,7 @@
     "origin": [
       [
         "src/components/UserMenu.tsx",
-        83
+        91
       ],
       [
         "src/views/home/components/Footer.tsx",
@@ -7810,7 +7851,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        118
+        119
       ]
     ],
     "translation": "Liste"
@@ -7930,7 +7971,7 @@
     "origin": [
       [
         "src/components/UserMenu.tsx",
-        219
+        227
       ]
     ],
     "translation": "Log ud"
@@ -8196,7 +8237,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        137
+        138
       ],
       [
         "src/views/members/index.tsx",
@@ -8982,7 +9023,8 @@
         82
       ]
     ],
-    "translation": ""
+    "translation": "",
+    "obsolete": true
   },
   "PBxg_E": {
     "message": "Not now",
@@ -8991,7 +9033,7 @@
     "origin": [
       [
         "src/components/PushPrompt.tsx",
-        66
+        101
       ]
     ],
     "translation": ""
@@ -9758,7 +9800,7 @@
       ],
       [
         "src/components/PushPrompt.tsx",
-        75
+        110
       ],
       [
         "src/components/WorkspaceMenu.tsx",
@@ -9866,7 +9908,7 @@
       ],
       [
         "src/views/card/components/DueDateSelector.tsx",
-        87
+        85
       ],
       [
         "src/views/card/components/LabelSelector.tsx",
@@ -9893,12 +9935,16 @@
         46
       ],
       [
-        "src/views/card/index.tsx",
-        239
+        "src/views/card/components/ReminderSelector.tsx",
+        51
       ],
       [
         "src/views/card/index.tsx",
-        253
+        252
+      ],
+      [
+        "src/views/card/index.tsx",
+        266
       ],
       [
         "src/views/members/components/DeleteMemberConfirmation.tsx",
@@ -10228,7 +10274,7 @@
     "origin": [
       [
         "src/components/PushPrompt.tsx",
-        58
+        93
       ],
       [
         "src/views/settings/components/NotificationSettings.tsx",
@@ -10373,7 +10419,15 @@
     "origin": [
       [
         "src/components/DueDateFields.tsx",
-        71
+        56
+      ],
+      [
+        "src/views/card/components/ReminderSelector.tsx",
+        83
+      ],
+      [
+        "src/views/card/index.tsx",
+        159
       ]
     ],
     "translation": ""
@@ -11275,6 +11329,18 @@
     ],
     "translation": "Senior"
   },
+  "-EhUm9": {
+    "message": "Set a due date first",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ReminderSelector.tsx",
+        89
+      ]
+    ],
+    "translation": ""
+  },
   "-DlsTY": {
     "message": "Set a new password",
     "placeholders": {},
@@ -11310,7 +11376,7 @@
       ],
       [
         "src/views/card/components/DueDateSelector.tsx",
-        138
+        137
       ]
     ],
     "translation": "Angiv forfaldsdato"
@@ -11470,7 +11536,7 @@
     "origin": [
       [
         "src/components/UserMenu.tsx",
-        175
+        183
       ]
     ],
     "translation": "Genveje"
@@ -11999,7 +12065,7 @@
     "origin": [
       [
         "src/components/UserMenu.tsx",
-        186
+        194
       ],
       [
         "src/views/pricing/components/FeatureComparisonTable.tsx",
@@ -12028,7 +12094,7 @@
     "origin": [
       [
         "src/components/UserMenu.tsx",
-        81
+        89
       ],
       [
         "src/views/home/components/Footer.tsx",
@@ -12511,7 +12577,7 @@
     "origin": [
       [
         "src/components/UserMenu.tsx",
-        152
+        160
       ]
     ],
     "translation": "Tema"
@@ -12623,7 +12689,7 @@
     "origin": [
       [
         "src/views/card/index.tsx",
-        424
+        437
       ]
     ],
     "translation": ""
@@ -12799,7 +12865,7 @@
     "origin": [
       [
         "src/components/DueDateFields.tsx",
-        58
+        42
       ]
     ],
     "translation": ""
@@ -13101,7 +13167,7 @@
     "origin": [
       [
         "src/views/card/index.tsx",
-        252
+        265
       ]
     ],
     "translation": "Kunne ikke tilføje etiket"
@@ -13522,7 +13588,7 @@
       ],
       [
         "src/views/card/index.tsx",
-        238
+        251
       ]
     ],
     "translation": "Kunne ikke opdatere kort"
@@ -13570,7 +13636,7 @@
     "origin": [
       [
         "src/views/card/components/DueDateSelector.tsx",
-        86
+        84
       ]
     ],
     "translation": "Kunne ikke opdatere forfaldsdato"
@@ -13622,7 +13688,7 @@
     "origin": [
       [
         "src/components/PushPrompt.tsx",
-        74
+        109
       ],
       [
         "src/views/settings/components/NotificationSettings.tsx",
@@ -13646,6 +13712,18 @@
       ]
     ],
     "translation": "Kunne ikke opdatere rettigheder"
+  },
+  "njw-fB": {
+    "message": "Unable to update reminder",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/ReminderSelector.tsx",
+        50
+      ]
+    ],
+    "translation": ""
   },
   "TFv5tM": {
     "message": "Unable to update role",
@@ -13682,7 +13760,7 @@
     "origin": [
       [
         "src/views/card/index.tsx",
-        432
+        445
       ]
     ],
     "translation": ""
@@ -14706,7 +14784,7 @@
     "origin": [
       [
         "src/components/DueDateFields.tsx",
-        91
+        74
       ]
     ],
     "translation": ""

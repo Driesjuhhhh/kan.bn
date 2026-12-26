@@ -98,7 +98,7 @@ export function useCardQuickActions(queryParams: BoardQueryParams) {
 
   type DueDateInput = CardInput & {
     dueDate: Date | null;
-    reminderMinutes?: number | null;
+    reminderMinutes?: number[] | null;
   };
   const setDueDate = useMutation({
     mutationFn: (input: DueDateInput) => updateCardFromInput(input),

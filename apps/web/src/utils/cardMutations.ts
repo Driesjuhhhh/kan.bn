@@ -15,7 +15,7 @@ export interface UpdateCardInput {
   beforeCardPublicId?: string;
   listPublicId?: string;
   dueDate?: Date | null;
-  reminderMinutes?: number | null;
+  reminderMinutes?: number[] | null;
 }
 
 export const updateCardFromInput = async ({
@@ -33,7 +33,7 @@ export interface CreateCardInput {
   memberPublicIds: string[];
   position: "start" | "end";
   dueDate?: Date | null;
-  reminderMinutes?: number | null;
+  reminderMinutes?: number[] | null;
 }
 
 export const createCardFromInput = async ({

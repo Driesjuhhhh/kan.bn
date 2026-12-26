@@ -55,6 +55,7 @@ import {
 import MemberSelector from "./components/MemberSelector";
 import { NewChecklistForm } from "./components/NewChecklistForm";
 import NewCommentForm from "./components/NewCommentForm";
+import { ReminderSelector } from "./components/ReminderSelector";
 
 interface FormValues {
   cardId: string;
@@ -153,6 +154,18 @@ export function CardRightPanel({ isTemplate }: { isTemplate?: boolean }) {
           disabled={!canEdit}
         />
       </div>
+      {!isTemplate && (
+        <div className="mb-4 flex w-full flex-row">
+          <p className="my-2 mb-2 w-[100px] text-sm font-medium">{t`Reminder`}</p>
+          <ReminderSelector
+            cardPublicId={cardId ?? ""}
+            hasDueDate={!!card?.dueDate}
+            reminderMinutes={card?.reminderMinutes}
+            isLoading={!card}
+            disabled={!canEdit}
+          />
+        </div>
+      )}
     </div>
   );
 }
