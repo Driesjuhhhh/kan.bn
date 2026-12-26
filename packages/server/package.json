@@ -48,6 +48,10 @@
       "types": "./src/utils/apiToken.ts",
       "default": "./src/utils/apiToken.ts"
     },
+    "./utils/reminders": {
+      "types": "./src/utils/reminders.ts",
+      "default": "./src/utils/reminders.ts"
+    },
     "./utils/notifications": {
       "types": "./src/utils/notifications.ts",
       "default": "./src/utils/notifications.ts"
@@ -75,12 +79,14 @@
     "@kan/shared": "workspace:^",
     "@nestjs/common": "^12.5.0",
     "rate-limiter-flexible": "^11.4.1",
+    "web-push": "^4",
     "zod": "catalog:"
   },
   "devDependencies": {
     "@kan/eslint-config": "workspace:*",
     "@kan/prettier-config": "workspace:*",
     "@kan/tsconfig": "workspace:*",
+    "@types/web-push": "^3.6.4",
     "eslint": "catalog:",
     "prettier": "catalog:",
     "typescript": "catalog:",

@@ -40,6 +40,11 @@ services:
       - DISABLE_REALTIME_UPDATES=${DISABLE_REALTIME_UPDATES}
       - WEBHOOK_ALLOW_PRIVATE_IPS=${WEBHOOK_ALLOW_PRIVATE_IPS}
 
+      # Web push for due date reminders (optional)
+      - VAPID_PUBLIC_KEY=${VAPID_PUBLIC_KEY}
+      - VAPID_PRIVATE_KEY=${VAPID_PRIVATE_KEY}
+      - VAPID_SUBJECT=${VAPID_SUBJECT}
+
       # Internal URL for reaching the API (optional - defaults to NEXT_PUBLIC_API_BASE_URL)
       - KAN_API_URL=${KAN_API_URL}
 

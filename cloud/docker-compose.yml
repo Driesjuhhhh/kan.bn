@@ -39,6 +39,11 @@ services:
       - RATE_LIMIT_IP_HEADER=${RATE_LIMIT_IP_HEADER}
       - DISABLE_REALTIME_UPDATES=${DISABLE_REALTIME_UPDATES}
       - WEBHOOK_ALLOW_PRIVATE_IPS=${WEBHOOK_ALLOW_PRIVATE_IPS}
+
+      # Web push for due date reminders (optional)
+      - VAPID_PUBLIC_KEY=${VAPID_PUBLIC_KEY}
+      - VAPID_PRIVATE_KEY=${VAPID_PRIVATE_KEY}
+      - VAPID_SUBJECT=${VAPID_SUBJECT}
       - KAN_API_URL=${KAN_API_URL}
 
       # Logging (optional - debug, info, warn, error; defaults to debug in dev, info in prod)

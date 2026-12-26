@@ -4,6 +4,7 @@ import {
   count,
   desc,
   eq,
+  gte,
   ilike,
   inArray,
   isNotNull,
@@ -15,6 +16,7 @@ import { generateKeyBetween } from "fractional-indexing";
 
 import type { dbClient } from "@kan/db/client";
 import {
+  boards,
   cardActivities,
   cardAttachments,
   cards,
@@ -986,4 +988,79 @@ export const getWorkspaceAndCardIdByCardPublicId = async (
         boardName: result.list.board.name,
       }
     : null;
+};
+
+// The single UPDATE is the lock: Postgres re-checks reminderSentAt on a row
+// another tick or replica just wrote, so each reminder is claimed once.
+export const claimDueReminders = (db: dbClient, now: Date) =>
+  db
+    .update(cards)
+    .set({ reminderSentAt: now })
+    .where(
+      and(
+        isNull(cards.reminderSentAt),
+        isNull(cards.deletedAt),
+        isNull(cards.archivedAt),
+        sql`${cards.dueDate} - ${cards.reminderMinutes} * interval '1 minute' <= ${sql.param(now, cards.dueDate)}`,
+        gte(cards.dueDate, new Date(now.getTime() - 24 * 60 * 60 * 1000)),
+        inArray(
+          cards.listId,
+          db
+            .select({ id: lists.id })
+            .from(lists)
+            .innerJoin(boards, eq(boards.id, lists.boardId))
+            .where(
+              and(
+                isNull(lists.deletedAt),
+                isNull(boards.deletedAt),
+                eq(boards.isArchived, false),
+              ),
+            ),
+        ),
+      ),
+    )
+    .returning({
+      id: cards.id,
+      publicId: cards.publicId,
+      title: cards.title,
+      dueDate: cards.dueDate,
+      listId: cards.listId,
+      createdBy: cards.createdBy,
+    });
+
+/** The board of a card's list, and the assigned members (or else the creator). */
+export const getReminderTargets = async (
+  db: dbClient,
+  card: { id: number; listId: number; createdBy: string | null },
+) => {
+  const [board] = await db
+    .select({
+      id: boards.id,
+      name: boards.name,
+      type: boards.type,
+      workspaceId: boards.workspaceId,
+    })
+    .from(lists)
+    .innerJoin(boards, eq(boards.id, lists.boardId))
+    .where(eq(lists.id, card.listId));
+
+  const assigned = await db
+    .select({ userId: workspaceMembers.userId })
+    .from(cardToWorkspaceMembers)
+    .innerJoin(
+      workspaceMembers,
+      eq(workspaceMembers.id, cardToWorkspaceMembers.workspaceMemberId),
+    )
+    .where(
+      and(
+        eq(cardToWorkspaceMembers.cardId, card.id),
+        isNull(workspaceMembers.deletedAt),
+      ),
+    );
+
+  const userIds = (
+    assigned.length ? assigned.map((m) => m.userId) : [card.createdBy]
+  ).filter((id) => id !== null);
+
+  return { board, userIds };
 };

@@ -7,6 +7,7 @@ import type { WebhookPayload } from "./webhook";
 import {
   createCardWebhookPayload,
   isPublicIp,
+  postToPublicUrl,
   sendWebhooksForWorkspace,
   sendWebhookToUrl,
   webhookUrlSchema,
@@ -816,5 +817,23 @@ describe("webhook utilities", () => {
         expect(webhookUrlSchema.safeParse(url).success, url).toBe(false);
       }
     });
+  });
+});
+
+describe("postToPublicUrl", () => {
+  it("refuses a private IP literal without connecting", async () => {
+    mockRequest.mockClear();
+    await expect(
+      postToPublicUrl("https://10.0.0.1/push", {}, "x"),
+    ).rejects.toThrow("Private IP addresses are not allowed");
+    expect(mockRequest).not.toHaveBeenCalled();
+  });
+
+  it("refuses a hostname that resolves to a private address", async () => {
+    mockLookup.mockResolvedValueOnce([{ address: "127.0.0.1", family: 4 }]);
+    respondWith({ status: 201 });
+    await expect(
+      postToPublicUrl("https://push.example.com/1", {}, "x"),
+    ).rejects.toThrow("Private IP addresses are not allowed");
   });
 });

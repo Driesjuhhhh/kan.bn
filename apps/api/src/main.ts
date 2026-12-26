@@ -6,6 +6,7 @@ import { ZodValidationPipe } from "nestjs-zod";
 
 import { runMigrations } from "@kan/db/client";
 import { createLogger } from "@kan/logger";
+import { sendDueReminders } from "@kan/server/utils/reminders";
 
 import { AppModule } from "./app.module.js";
 import { NestPinoLogger } from "./common/logging/nest-pino.logger.js";
@@ -52,6 +53,8 @@ async function bootstrap() {
   const port = process.env.API_PORT ?? 4000;
   await app.listen(port);
   createLogger("api").info({ port }, "API server running");
+
+  setInterval(() => void sendDueReminders(db), 60_000).unref();
 }
 
 void bootstrap();

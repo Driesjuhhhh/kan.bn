@@ -33,3 +33,9 @@ export const remove = async (
       ),
     );
 };
+
+export const getByUserId = (db: dbClient, userId: string) =>
+  db
+    .select()
+    .from(pushSubscriptions)
+    .where(eq(pushSubscriptions.userId, userId));

@@ -220,8 +220,8 @@ const checkedLookup: LookupFunction = (hostname, options, callback) => {
 /** POSTs without following redirects, connecting only to allowed addresses. */
 function post(
   url: string,
-  headers: Record<string, string>,
-  body: string,
+  headers: Record<string, string | number>,
+  body: string | Buffer,
 ): Promise<{ status: number; statusText: string }> {
   return new Promise((resolve, reject) => {
     const req = request(
@@ -243,6 +243,19 @@ function post(
     req.on("close", () => clearTimeout(timer));
     req.end(body);
   });
+}
+
+/**
+ * POST to a user-supplied URL (e.g. a push endpoint) behind the same SSRF
+ * guard as webhooks. Throws on a disallowed URL or address.
+ */
+export async function postToPublicUrl(
+  url: string,
+  headers: Record<string, string | number>,
+  body: string | Buffer,
+) {
+  // IP literals never reach checkedLookup, so the schema check is required.
+  return post(webhookUrlSchema.parse(url), headers, body);
 }
 
 /**
